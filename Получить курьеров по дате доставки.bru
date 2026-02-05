@@ -1,0 +1,20 @@
+meta {
+  name: Получить курьеров по дате доставки
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{url}}/api/public/delivery/2023-11-25
+  body: none
+  auth: inherit
+}
+
+headers {
+  Identifier: {{identifier}}
+  Application-key: {{token}}
+}
+
+settings {
+  encodeUrl: true
+}

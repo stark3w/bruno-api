@@ -1,0 +1,110 @@
+meta {
+  name: Проводки склада
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{url}}/api/public/report/invoices/warehouse
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Identifier: {{identifier}}
+  Application-key: {{token}}
+}
+
+body:multipart-form {
+  wh_id: 4
+  date_start: 01-03-2025
+  date_end: 06-06-2025
+  hd_ids[]: 
+  pd_ids[]: 
+  cm_ids[]: 
+  offset: 
+}
+
+settings {
+  encodeUrl: true
+}
+
+example {
+  name: Проводки склада
+  
+  request: {
+    url: {{url}}/api/public/invoices/warehouse
+    method: POST
+    mode: multipartForm
+    headers: {
+      Identifier: {{identifier}}
+      Application-key: {{token}}
+    }
+  
+    body:multipart-form: {
+      wh_id: 4
+      date_start: 28-03-2022
+      date_end: 28-08-2022
+      hd_ids[]: 
+      pd_ids[]: 
+      cm_ids[]: 
+      offset: 
+    }
+  }
+  
+  response: {
+    headers: {
+      Server: nginx
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Vary: Accept-Encoding
+      X-Powered-By: PHP/8.1.32
+      Cache-Control: no-cache, private
+      Date: Wed, 04 Jun 2025 11:03:46 GMT
+      Access-Control-Allow-Origin: *
+      Content-Encoding: gzip
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+            {
+                "id": 2308,
+                "date": "2022-05-12 00:00:00",
+                "warehouse": "Основной склад",
+                "type": "IN",
+                "supplier": "UserTest",
+                "positions_count": 7,
+                "sum": 3503.7,
+                "comment": "лента",
+                "approved": true,
+                "paid_sum": 3003.7,
+                "debt": 500,
+                "created_at": 1652351363
+            },
+            {
+                "id": 2307,
+                "date": "2022-05-12 00:00:00",
+                "warehouse": "Основной склад",
+                "type": "IN",
+                "supplier": "UserTest2",
+                "positions_count": 7,
+                "sum": 18223,
+                "comment": "заморозка",
+                "approved": true,
+                "paid_sum": 0,
+                "debt": 18223,
+                "created_at": 1652348070
+            }
+        ]
+      '''
+    }
+  }
+}

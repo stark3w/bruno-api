@@ -1,0 +1,20 @@
+meta {
+  name: Удалить бонусный инвойс
+  type: http
+  seq: 12
+}
+
+delete {
+  url: {{url}}/api/public/user/26/payment/7337
+  body: none
+  auth: inherit
+}
+
+headers {
+  Identifier: {{identifier}}
+  Application-key: {{token}}
+}
+
+settings {
+  encodeUrl: true
+}

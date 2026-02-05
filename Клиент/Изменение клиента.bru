@@ -1,0 +1,173 @@
+meta {
+  name: Изменение клиента
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{url}}/api/public/user
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Identifier: {{identifier}}
+  Application-key: {{token}}
+}
+
+body:multipart-form {
+  client: 1566
+  u_name: Измененный тестовый клиент
+  u_phone1: 70000000000
+  op_id: 1
+  client_type: 0
+  u_stopproducts_groups[]: 9
+  u_stopproducts[]: 2800
+  u_stopdishes_groups[]: 2
+  u_stopdishes[]: 336
+  v_birthday: 01.01.2024
+  u_sex_id: 1
+  u_email: email@provider.zone
+  source_id: 1
+  status: 1
+}
+
+settings {
+  encodeUrl: true
+}
+
+example {
+  name: Изменение клиента
+  
+  request: {
+    url: {{url}}/api/public/user
+    method: POST
+    mode: multipartForm
+    headers: {
+      Identifier: {{identifier}}
+      Application-key: {{token}}
+    }
+  
+    body:multipart-form: {
+      client: 1566
+      u_name: Измененный тестовый клиент
+      u_phone1: 70000000000
+      op_id: 1
+      client_type: 0
+      u_stopproducts[]: 31
+      u_stopproducts[]: 206
+      u_stopdishes[]: 1321
+      u_stopdishes[]: 1322
+      v_birthday: 01.01.2024
+      u_sex_id: 1
+      u_email: email@provider.zone
+    }
+  }
+  
+  response: {
+    headers: {
+      Server: nginx
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Vary: Accept-Encoding
+      X-Powered-By: PHP/8.1.30
+      Cache-Control: no-cache, private
+      Date: Wed, 05 Feb 2025 15:01:36 GMT
+      Access-Control-Allow-Origin: *
+      Content-Encoding: gzip
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+            {
+                "id": 1566,
+                "name": "Измененный тестовый клиент",
+                "email": "email@provider.zone",
+                "u_sex_id": "1",
+                "v_birthday": "01.01.2024",
+                "phone": "70000000000",
+                "contacts": null,
+                "adr": "Поварская улица, 20, подъезд 1, этаж 3, кв. 20",
+                "adrs": [
+                    {
+                        "ua_id": 3194,
+                        "ua_adres": "Поварская улица, 20, подъезд 1, этаж 3, кв. 20",
+                        "ua_coordinates": "55.754355,37.595132",
+                        "entrance": null,
+                        "apartment": null,
+                        "floor": null,
+                        "comment": null
+                    }
+                ],
+                "stopProducts": [
+                    {
+                        "id": 31,
+                        "title": "Авокадо",
+                        "price": 800,
+                        "type": "product",
+                        "deleted": 0
+                    },
+                    {
+                        "id": 206,
+                        "title": "Агар пищевой",
+                        "price": 0,
+                        "type": "product",
+                        "deleted": 0
+                    }
+                ],
+                "stopDishes": [
+                    {
+                        "id": 1321,
+                        "title": "Овсяная каша с бананом",
+                        "price": 0,
+                        "net_price": 15.0543,
+                        "weight": 205,
+                        "d_image_link_full": null,
+                        "cooking_title": "Разогреть в микроволновой печи.",
+                        "d_kal": 152,
+                        "d_belki": 5.37,
+                        "d_jiry": 5.85,
+                        "d_uglevody": 19.51,
+                        "d_description": "Молоко, овсяные хлопья, сахарозаменитель,\r\nбанан, мята",
+                        "translations": []
+                    },
+                    {
+                        "id": 1322,
+                        "title": "Гаспаччо с моцареллой",
+                        "price": 0,
+                        "net_price": 31.4314,
+                        "weight": 300,
+                        "d_image_link_full": null,
+                        "cooking_title": "Подается в холодном виде",
+                        "d_kal": 47,
+                        "d_belki": 3,
+                        "d_jiry": 2.33,
+                        "d_uglevody": 4.33,
+                        "d_description": "Помидоры, сельдерей, болгарский перец, чеснок, моцарелла",
+                        "translations": []
+                    }
+                ],
+                "bonus_from_payment": 0,
+                "maximum_bonus_payment": 0,
+                "is_discount_regular": 1,
+                "comment_manager": null,
+                "comment_description": "",
+                "comment_delivery": "dddddd",
+                "comment_user": "",
+                "discount": 0,
+                "bonus_balance": 0,
+                "op_id": "1"
+            }
+        ]
+      '''
+    }
+  }
+}

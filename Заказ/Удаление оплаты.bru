@@ -1,0 +1,59 @@
+meta {
+  name: Удаление оплаты
+  type: http
+  seq: 11
+}
+
+delete {
+  url: {{url}}/api/public/order/3797/payment/3049
+  body: none
+  auth: inherit
+}
+
+headers {
+  Identifier: {{identifier}}
+  Application-key: {{token}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+example {
+  name: Удаление оплаты
+  
+  request: {
+    url: {{url}}/api/public/order/3797/payment/3049
+    method: DELETE
+    mode: none
+    headers: {
+      Identifier: {{identifier}}
+      Application-key: {{token}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Server: nginx
+      Connection: keep-alive
+      Cache-Control: no-cache, private
+      Date: Mon, 11 Dec 2023 09:11:22 GMT
+      Access-Control-Allow-Origin: *
+      X-Frame-Options: SAMEORIGIN
+      X-XSS-Protection: 1; mode=block
+      X-Content-Type-Options: nosniff
+    }
+  
+    status: {
+      code: No Content
+      text: 204
+    }
+  
+    body: {
+      type: text
+      content: '''
+  
+      '''
+    }
+  }
+}

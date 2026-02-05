@@ -1,0 +1,1218 @@
+meta {
+  name: Получить меню для диеты
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{url}}/api/public/diet/{id}/menu
+  body: none
+  auth: inherit
+}
+
+headers {
+  Identifier: {{identifier}}
+  Application-key: {{token}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  {id} - id диеты
+}
+
+example {
+  name: Меню диеты
+  
+  request: {
+    url: {{url}}/api/public/diet/{id}/menu
+    method: GET
+    mode: none
+    headers: {
+      Identifier: {{identifier}}
+      Application-key: {{token}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Server: nginx
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Vary: Accept-Encoding
+      Cache-Control: no-cache, private
+      Date: Fri, 06 Oct 2023 12:46:26 GMT
+      Access-Control-Allow-Origin: *
+      X-Frame-Options: SAMEORIGIN
+      X-XSS-Protection: 1; mode=block
+      X-Content-Type-Options: nosniff
+      Content-Encoding: gzip
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "items": [
+                {
+                    "day_number": 2,
+                    "day_menu": [
+                        {
+                            "id": 227,
+                            "eating": {
+                                "id": 1,
+                                "title": "Завтрак"
+                            },
+                            "dish": {
+                                "id": 1327,
+                                "title": "Блины творожные с кленовым сиропом"
+                            },
+                            "weight": 110
+                        },
+                        {
+                            "id": 228,
+                            "eating": {
+                                "id": 3,
+                                "title": "Обед"
+                            },
+                            "dish": {
+                                "id": 1355,
+                                "title": "Курица запеченная под ананасом с овощами"
+                            },
+                            "weight": 270
+                        },
+                        {
+                            "id": 229,
+                            "eating": {
+                                "id": 5,
+                                "title": "Ужин"
+                            },
+                            "dish": {
+                                "id": 1329,
+                                "title": "Горбуша запечённая в кунжуте с мёдом"
+                            },
+                            "weight": 210
+                        }
+                    ]
+                },
+                {
+                    "day_number": 3,
+                    "day_menu": [
+                        {
+                            "id": 230,
+                            "eating": {
+                                "id": 1,
+                                "title": "Завтрак"
+                            },
+                            "dish": {
+                                "id": 1333,
+                                "title": "Омлет со свежими овощами"
+                            },
+                            "weight": 160
+                        },
+                        {
+                            "id": 231,
+                            "eating": {
+                                "id": 3,
+                                "title": "Обед"
+                            },
+                            "dish": {
+                                "id": 1335,
+                                "title": "Курица в кисло-сладком соусе с кус-кусом"
+                            },
+                            "weight": 230
+                        },
+                        {
+                            "id": 3819,
+                            "eating": {
+                                "id": 5,
+                                "title": "Ужин"
+                            },
+                            "dish": {
+                                "id": 1395,
+                                "title": "Фрикадельки с овощным соусом и кукурузой"
+                            },
+                            "weight": 225
+                        }
+                    ]
+                },
+                {
+                    "day_number": 4,
+                    "day_menu": [
+                        {
+                            "id": 124,
+                            "eating": {
+                                "id": 1,
+                                "title": "Завтрак"
+                            },
+                            "dish": {
+                                "id": 1361,
+                                "title": "Сандвич с творожным сыром и лососем"
+                            },
+                            "weight": 160
+                        },
+                        {
+                            "id": 3807,
+                            "eating": {
+                                "id": 3,
+                                "title": "Обед"
+                            },
+                            "dish": {
+                                "id": 1501,
+                                "title": "Сочный куриный бифштекс"
+                            },
+                            "weight": 220
+                        },
+                        {
+                            "id": 3647,
+                            "eating": {
+                                "id": 5,
+                                "title": "Ужин"
+                            },
+                            "dish": {
+                                "id": 1358,
+                                "title": "Индейка с овощами и отварная цветная капуста"
+                            },
+                            "weight": 180
+                        }
+                    ]
+                },
+                {
+                    "day_number": 5,
+                    "day_menu": [
+                        {
+                            "id": 216,
+                            "eating": {
+                                "id": 1,
+                                "title": "Завтрак"
+                            },
+                            "dish": {
+                                "id": 1363,
+                                "title": "Овсяные панкейки с черничным джемом"
+                            },
+                            "weight": 150
+                        },
+                        {
+                            "id": 3562,
+                            "eating": {
+                                "id": 3,
+                                "title": "Обед"
+                            },
+                            "dish": {
+                                "id": 1546,
+                                "title": "Куриная бризоль с рисом и соусом барбекю"
+                            },
+                            "weight": 225
+                        },
+                        {
+                            "id": 165,
+                            "eating": {
+                                "id": 5,
+                                "title": "Ужин"
+                            },
+                            "dish": {
+                                "id": 1347,
+                                "title": "Венгерский гуляш"
+                            },
+                            "weight": 240
+                        }
+                    ]
+                },
+                {
+                    "day_number": 6,
+                    "day_menu": [
+                        {
+                            "id": 951,
+                            "eating": {
+                                "id": 1,
+                                "title": "Завтрак"
+                            },
+                            "dish": {
+                                "id": 1368,
+                                "title": "Классический омлет с ветчиной и сыром"
+                            },
+                            "weight": 200
+                        },
+                        {
+                            "id": 1965,
+                            "eating": {
+                                "id": 3,
+                                "title": "Обед"
+                            },
+                            "dish": {
+                                "id": 1365,
+                                "title": "Лазанья болоньезе с индейкой"
+                            },
+                            "weight": 240
+                        },
+                        {
+                            "id": 3550,
+                            "eating": {
+                                "id": 5,
+                                "title": "Ужин"
+                            },
+                            "dish": {
+                                "id": 1555,
+                                "title": "Говядина в бруснично-медовом соусе и булгур"
+                            },
+                            "weight": 220
+                        }
+                    ]
+                },
+                {
+                    "day_number": 7,
+                    "day_menu": [
+                        {
+                            "id": 3863,
+                            "eating": {
+                                "id": 1,
+                                "title": "Завтрак"
+                            },
+                            "dish": {
+                                "id": 1552,
+                                "title": "Кокосовая рисовая каша с джемом"
+                            },
+                            "weight": 180
+                        },
+                        {
+                            "id": 991,
+                            "eating": {
+                                "id": 3,
+                                "title": "Обед"
+                            },
+                            "dish": {
+                                "id": 1350,
+                                "title": "Мясные зразы с овощами-гриль"
+                            },
+                            "weight": 185
+                        },
+                        {
+                            "id": 993,
+                            "eating": {
+                                "id": 5,
+                                "title": "Ужин"
+                            },
+                            "dish": {
+                                "id": 1352,
+                                "title": "Кордон-блю"
+                            },
+                            "weight": 200
+                        }
+                    ]
+                },
+                {
+                    "day_number": 8,
+                    "day_menu": [
+                        {
+                            "id": 3847,
+                            "eating": {
+                                "id": 1,
+                                "title": "Завтрак"
+                            },
+                            "dish": {
+                                "id": 1725,
+                                "title": "Рваный омлет с овощами в томатном соусе"
+                            },
+                            "weight": 180
+                        },
+                        {
+                            "id": 3662,
+                            "eating": {
+                                "id": 3,
+                                "title": "Обед"
+                            },
+                            "dish": {
+                                "id": 1569,
+                                "title": "Бефстроганов"
+                            },
+                            "weight": 240
+                        },
+                        {
+                            "id": 1070,
+                            "eating": {
+                                "id": 5,
+                                "title": "Ужин"
+                            },
+                            "dish": {
+                                "id": 1477,
+                                "title": "Сицилийское рагу с курицей"
+                            },
+                            "weight": 230
+                        }
+                    ]
+                },
+                {
+                    "day_number": 9,
+                    "day_menu": [
+                        {
+                            "id": 640,
+                            "eating": {
+                                "id": 1,
+                                "title": "Завтрак"
+                            },
+                            "dish": {
+                                "id": 1382,
+                                "title": "Глазунья с томатами"
+                            },
+                            "weight": 170
+                        },
+                        {
+                            "id": 642,
+                            "eating": {
+                                "id": 3,
+                                "title": "Обед"
+                            },
+                            "dish": {
+                                "id": 1384,
+                                "title": "Классический чикенбургер"
+                            },
+                            "weight": 250
+                        },
+                        {
+                            "id": 3922,
+                            "eating": {
+                                "id": 5,
+                                "title": "Ужин"
+                            },
+                            "dish": {
+                                "id": 1739,
+                                "title": "Запечённая рыба в сливочном соусе"
+                            },
+                            "weight": 230
+                        }
+                    ]
+                },
+                {
+                    "day_number": 10,
+                    "day_menu": [
+                        {
+                            "id": 703,
+                            "eating": {
+                                "id": 1,
+                                "title": "Завтрак"
+                            },
+                            "dish": {
+                                "id": 1378,
+                                "title": "Пшеничная каша с орехами"
+                            },
+                            "weight": 185
+                        },
+                        {
+                            "id": 3826,
+                            "eating": {
+                                "id": 3,
+                                "title": "Обед"
+                            },
+                            "dish": {
+                                "id": 1738,
+                                "title": "Боул с говядиной и пряной заправкой"
+                            },
+                            "weight": 240
+                        },
+                        {
+                            "id": 701,
+                            "eating": {
+                                "id": 5,
+                                "title": "Ужин"
+                            },
+                            "dish": {
+                                "id": 1388,
+                                "title": "Шашлыки из курицы с виноградом"
+                            },
+                            "weight": 190
+                        }
+                    ]
+                },
+                {
+                    "day_number": 11,
+                    "day_menu": [
+                        {
+                            "id": 840,
+                            "eating": {
+                                "id": 1,
+                                "title": "Завтрак"
+                            },
+                            "dish": {
+                                "id": 1389,
+                                "title": "Каша овсяная на кокосовом молоке"
+                            },
+                            "weight": 190
+                        },
+                        {
+                            "id": 838,
+                            "eating": {
+                                "id": 3,
+                                "title": "Обед"
+                            },
+                            "dish": {
+                                "id": 1392,
+                                "title": "Ризотто с овощами и курицей"
+                            },
+                            "weight": 270
+                        },
+                        {
+                            "id": 3813,
+                            "eating": {
+                                "id": 5,
+                                "title": "Ужин"
+                            },
+                            "dish": {
+                                "id": 1709,
+                                "title": "Рыбные тефтели с булгуром"
+                            },
+                            "weight": 230
+                        }
+                    ]
+                },
+                {
+                    "day_number": 12,
+                    "day_menu": [
+                        {
+                            "id": 3264,
+                            "eating": {
+                                "id": 1,
+                                "title": "Завтрак"
+                            },
+                            "dish": {
+                                "id": 1397,
+                                "title": "Шакшука"
+                            },
+                            "weight": 190
+                        },
+                        {
+                            "id": 3265,
+                            "eating": {
+                                "id": 3,
+                                "title": "Обед"
+                            },
+                            "dish": {
+                                "id": 1399,
+                                "title": "Ролл с курицей и сыром фета"
+                            },
+                            "weight": 170
+                        },
+                        {
+                            "id": 3656,
+                            "eating": {
+                                "id": 5,
+                                "title": "Ужин"
+                            },
+                            "dish": {
+                                "id": 1426,
+                                "title": "Маковая творожная запеканка"
+                            },
+                            "weight": 170
+                        }
+                    ]
+                },
+                {
+                    "day_number": 13,
+                    "day_menu": [
+                        {
+                            "id": 3382,
+                            "eating": {
+                                "id": 1,
+                                "title": "Завтрак"
+                            },
+                            "dish": {
+                                "id": 1440,
+                                "title": "Овсяная каша с изюмом"
+                            },
+                            "weight": 140
+                        },
+                        {
+                            "id": 3384,
+                            "eating": {
+                                "id": 3,
+                                "title": "Обед"
+                            },
+                            "dish": {
+                                "id": 1430,
+                                "title": "Индейка в сливочном соусе с рисом"
+                            },
+                            "weight": 220
+                        },
+                        {
+                            "id": 3928,
+                            "eating": {
+                                "id": 5,
+                                "title": "Ужин"
+                            },
+                            "dish": {
+                                "id": 1377,
+                                "title": "Птитим с говядиной"
+                            },
+                            "weight": 155
+                        }
+                    ]
+                },
+                {
+                    "day_number": 14,
+                    "day_menu": [
+                        {
+                            "id": 257,
+                            "eating": {
+                                "id": 1,
+                                "title": "Завтрак"
+                            },
+                            "dish": {
+                                "id": 1371,
+                                "title": "Омлет с сыром"
+                            },
+                            "weight": 140
+                        },
+                        {
+                            "id": 258,
+                            "eating": {
+                                "id": 3,
+                                "title": "Обед"
+                            },
+                            "dish": {
+                                "id": 1435,
+                                "title": "Чахохбили из курицы с гречкой"
+                            },
+                            "weight": 220
+                        },
+                        {
+                            "id": 3635,
+                            "eating": {
+                                "id": 5,
+                                "title": "Ужин"
+                            },
+                            "dish": {
+                                "id": 1436,
+                                "title": "Судак запеченный с овощами под соусом"
+                            },
+                            "weight": 240
+                        }
+                    ]
+                },
+                {
+                    "day_number": 15,
+                    "day_menu": [
+                        {
+                            "id": 1113,
+                            "eating": {
+                                "id": 1,
+                                "title": "Завтрак"
+                            },
+                            "dish": {
+                                "id": 1478,
+                                "title": "Гранола с клубничным соусом"
+                            },
+                            "weight": 245
+                        },
+                        {
+                            "id": 1115,
+                            "eating": {
+                                "id": 3,
+                                "title": "Обед"
+                            },
+                            "dish": {
+                                "id": 1480,
+                                "title": "Фрикасе с филе и болгарским перцем"
+                            },
+                            "weight": 250
+                        },
+                        {
+                            "id": 1117,
+                            "eating": {
+                                "id": 5,
+                                "title": "Ужин"
+                            },
+                            "dish": {
+                                "id": 1481,
+                                "title": "Филе белой рыбы в чесночном соусе"
+                            },
+                            "weight": 220
+                        }
+                    ]
+                },
+                {
+                    "day_number": 16,
+                    "day_menu": [
+                        {
+                            "id": 2305,
+                            "eating": {
+                                "id": 1,
+                                "title": "Завтрак"
+                            },
+                            "dish": {
+                                "id": 1722,
+                                "title": "Скрэмбл с зелёным горошком и сыром фета"
+                            },
+                            "weight": 155
+                        },
+                        {
+                            "id": 2308,
+                            "eating": {
+                                "id": 3,
+                                "title": "Обед"
+                            },
+                            "dish": {
+                                "id": 1487,
+                                "title": "Говяжья отбивная с гречневыми спагетти"
+                            },
+                            "weight": 180
+                        },
+                        {
+                            "id": 2307,
+                            "eating": {
+                                "id": 5,
+                                "title": "Ужин"
+                            },
+                            "dish": {
+                                "id": 1489,
+                                "title": "Шашлычки с фасолью и кунжутом"
+                            },
+                            "weight": 180
+                        }
+                    ]
+                },
+                {
+                    "day_number": 17,
+                    "day_menu": [
+                        {
+                            "id": 2346,
+                            "eating": {
+                                "id": 1,
+                                "title": "Завтрак"
+                            },
+                            "dish": {
+                                "id": 1354,
+                                "title": "Пшенная сливочная каша с яблоком"
+                            },
+                            "weight": 175
+                        },
+                        {
+                            "id": 2350,
+                            "eating": {
+                                "id": 3,
+                                "title": "Обед"
+                            },
+                            "dish": {
+                                "id": 1493,
+                                "title": "Рататуй куриный с пармезаном"
+                            },
+                            "weight": 225
+                        },
+                        {
+                            "id": 2347,
+                            "eating": {
+                                "id": 5,
+                                "title": "Ужин"
+                            },
+                            "dish": {
+                                "id": 1496,
+                                "title": "Наполи с говядиной и скрэмбл с фасолью"
+                            },
+                            "weight": 170
+                        }
+                    ]
+                },
+                {
+                    "day_number": 18,
+                    "day_menu": [
+                        {
+                            "id": 2390,
+                            "eating": {
+                                "id": 1,
+                                "title": "Завтрак"
+                            },
+                            "dish": {
+                                "id": 1497,
+                                "title": "Кукурузная каша с пряной грушей"
+                            },
+                            "weight": 190
+                        },
+                        {
+                            "id": 2387,
+                            "eating": {
+                                "id": 3,
+                                "title": "Обед"
+                            },
+                            "dish": {
+                                "id": 1499,
+                                "title": "Каннелони с морской рыбой и шпинатом"
+                            },
+                            "weight": 220
+                        },
+                        {
+                            "id": 3581,
+                            "eating": {
+                                "id": 5,
+                                "title": "Ужин"
+                            },
+                            "dish": {
+                                "id": 1438,
+                                "title": "Куриное филе в маринаде с овощами и рисом"
+                            },
+                            "weight": 240
+                        }
+                    ]
+                },
+                {
+                    "day_number": 19,
+                    "day_menu": [
+                        {
+                            "id": 3853,
+                            "eating": {
+                                "id": 1,
+                                "title": "Завтрак"
+                            },
+                            "dish": {
+                                "id": 1372,
+                                "title": "Банановый чизкейк"
+                            },
+                            "weight": 180
+                        },
+                        {
+                            "id": 2447,
+                            "eating": {
+                                "id": 3,
+                                "title": "Обед"
+                            },
+                            "dish": {
+                                "id": 1558,
+                                "title": "Вок с индейкой"
+                            },
+                            "weight": 190
+                        },
+                        {
+                            "id": 2451,
+                            "eating": {
+                                "id": 5,
+                                "title": "Ужин"
+                            },
+                            "dish": {
+                                "id": 1560,
+                                "title": "Куриный шницель в морковном кляре"
+                            },
+                            "weight": 180
+                        }
+                    ]
+                },
+                {
+                    "day_number": 20,
+                    "day_menu": [
+                        {
+                            "id": 2470,
+                            "eating": {
+                                "id": 1,
+                                "title": "Завтрак"
+                            },
+                            "dish": {
+                                "id": 1509,
+                                "title": "Овсяная каша с черникой"
+                            },
+                            "weight": 240
+                        },
+                        {
+                            "id": 2472,
+                            "eating": {
+                                "id": 3,
+                                "title": "Обед"
+                            },
+                            "dish": {
+                                "id": 1508,
+                                "title": "Стейк кеты на гриле с диким рисом"
+                            },
+                            "weight": 220
+                        },
+                        {
+                            "id": 3555,
+                            "eating": {
+                                "id": 5,
+                                "title": "Ужин"
+                            },
+                            "dish": {
+                                "id": 1366,
+                                "title": "Курица запеченая с тыквой"
+                            },
+                            "weight": 220
+                        }
+                    ]
+                },
+                {
+                    "day_number": 21,
+                    "day_menu": [
+                        {
+                            "id": 1494,
+                            "eating": {
+                                "id": 1,
+                                "title": "Завтрак"
+                            },
+                            "dish": {
+                                "id": 1512,
+                                "title": "Пашот с томатами"
+                            },
+                            "weight": 190
+                        },
+                        {
+                            "id": 1495,
+                            "eating": {
+                                "id": 3,
+                                "title": "Обед"
+                            },
+                            "dish": {
+                                "id": 1516,
+                                "title": "Сочный бифштекс с гречкой"
+                            },
+                            "weight": 240
+                        },
+                        {
+                            "id": 1497,
+                            "eating": {
+                                "id": 5,
+                                "title": "Ужин"
+                            },
+                            "dish": {
+                                "id": 1513,
+                                "title": "Куриная отбивная с овощами гриль"
+                            },
+                            "weight": 190
+                        }
+                    ]
+                },
+                {
+                    "day_number": 22,
+                    "day_menu": [
+                        {
+                            "id": 1533,
+                            "eating": {
+                                "id": 1,
+                                "title": "Завтрак"
+                            },
+                            "dish": {
+                                "id": 1519,
+                                "title": "Гранола с йогуртом"
+                            },
+                            "weight": 180
+                        },
+                        {
+                            "id": 1829,
+                            "eating": {
+                                "id": 3,
+                                "title": "Обед"
+                            },
+                            "dish": {
+                                "id": 1568,
+                                "title": "Фахитос с курицей"
+                            },
+                            "weight": 235
+                        },
+                        {
+                            "id": 3841,
+                            "eating": {
+                                "id": 5,
+                                "title": "Ужин"
+                            },
+                            "dish": {
+                                "id": 1553,
+                                "title": "Котлетки из индейки с булгуром"
+                            },
+                            "weight": 200
+                        }
+                    ]
+                },
+                {
+                    "day_number": 23,
+                    "day_menu": [
+                        {
+                            "id": 2568,
+                            "eating": {
+                                "id": 1,
+                                "title": "Завтрак"
+                            },
+                            "dish": {
+                                "id": 1525,
+                                "title": "Запечённый омлет с базиликом  и моцареллой"
+                            },
+                            "weight": 180
+                        },
+                        {
+                            "id": 2569,
+                            "eating": {
+                                "id": 3,
+                                "title": "Обед"
+                            },
+                            "dish": {
+                                "id": 1524,
+                                "title": "Курица по - мароккански с кус-кусом"
+                            },
+                            "weight": 240
+                        },
+                        {
+                            "id": 3751,
+                            "eating": {
+                                "id": 5,
+                                "title": "Ужин"
+                            },
+                            "dish": {
+                                "id": 1393,
+                                "title": "Индейка карри с овощами по-индийски"
+                            },
+                            "weight": 190
+                        }
+                    ]
+                },
+                {
+                    "day_number": 24,
+                    "day_menu": [
+                        {
+                            "id": 1603,
+                            "eating": {
+                                "id": 1,
+                                "title": "Завтрак"
+                            },
+                            "dish": {
+                                "id": 1529,
+                                "title": "Кокосовая овсяная каша с клубникой"
+                            },
+                            "weight": 245
+                        },
+                        {
+                            "id": 1640,
+                            "eating": {
+                                "id": 3,
+                                "title": "Обед"
+                            },
+                            "dish": {
+                                "id": 1563,
+                                "title": "Ролл по-мексикански с говядиной"
+                            },
+                            "weight": 220
+                        },
+                        {
+                            "id": 1606,
+                            "eating": {
+                                "id": 5,
+                                "title": "Ужин"
+                            },
+                            "dish": {
+                                "id": 1530,
+                                "title": "Курица по-итальянски"
+                            },
+                            "weight": 220
+                        }
+                    ]
+                },
+                {
+                    "day_number": 25,
+                    "day_menu": [
+                        {
+                            "id": 1648,
+                            "eating": {
+                                "id": 1,
+                                "title": "Завтрак"
+                            },
+                            "dish": {
+                                "id": 1564,
+                                "title": "Греческий сандвич"
+                            },
+                            "weight": 120
+                        },
+                        {
+                            "id": 3668,
+                            "eating": {
+                                "id": 3,
+                                "title": "Обед"
+                            },
+                            "dish": {
+                                "id": 1374,
+                                "title": "Пенне с курицей и грибами"
+                            },
+                            "weight": 210
+                        },
+                        {
+                            "id": 3757,
+                            "eating": {
+                                "id": 5,
+                                "title": "Ужин"
+                            },
+                            "dish": {
+                                "id": 1727,
+                                "title": "Треска в соусе унаги с ананасом и паприкой"
+                            },
+                            "weight": 230
+                        }
+                    ]
+                },
+                {
+                    "day_number": 26,
+                    "day_menu": [
+                        {
+                            "id": 2657,
+                            "eating": {
+                                "id": 1,
+                                "title": "Завтрак"
+                            },
+                            "dish": {
+                                "id": 1542,
+                                "title": "Омлет с салатными креветками"
+                            },
+                            "weight": 170
+                        },
+                        {
+                            "id": 2659,
+                            "eating": {
+                                "id": 3,
+                                "title": "Обед"
+                            },
+                            "dish": {
+                                "id": 1728,
+                                "title": "Филе морского языка под ореховым соусом"
+                            },
+                            "weight": 230
+                        },
+                        {
+                            "id": 2661,
+                            "eating": {
+                                "id": 5,
+                                "title": "Ужин"
+                            },
+                            "dish": {
+                                "id": 1543,
+                                "title": "Пряная курица с красно-зеленым рагу"
+                            },
+                            "weight": 200
+                        }
+                    ]
+                },
+                {
+                    "day_number": 27,
+                    "day_menu": [
+                        {
+                            "id": 1716,
+                            "eating": {
+                                "id": 1,
+                                "title": "Завтрак"
+                            },
+                            "dish": {
+                                "id": 1548,
+                                "title": "Фритатта с овощами"
+                            },
+                            "weight": 145
+                        },
+                        {
+                            "id": 3568,
+                            "eating": {
+                                "id": 3,
+                                "title": "Обед"
+                            },
+                            "dish": {
+                                "id": 1345,
+                                "title": "Куриный рулет с творожным сыром"
+                            },
+                            "weight": 210
+                        },
+                        {
+                            "id": 1722,
+                            "eating": {
+                                "id": 5,
+                                "title": "Ужин"
+                            },
+                            "dish": {
+                                "id": 1565,
+                                "title": "Говядина с кабачками на гриле и аджикой"
+                            },
+                            "weight": 145
+                        }
+                    ]
+                },
+                {
+                    "day_number": 28,
+                    "day_menu": [
+                        {
+                            "id": 3768,
+                            "eating": {
+                                "id": 1,
+                                "title": "Завтрак"
+                            },
+                            "dish": {
+                                "id": 1354,
+                                "title": "Пшенная сливочная каша с яблоком"
+                            },
+                            "weight": 175
+                        },
+                        {
+                            "id": 3608,
+                            "eating": {
+                                "id": 3,
+                                "title": "Обед"
+                            },
+                            "dish": {
+                                "id": 1379,
+                                "title": "Куриное филе под сырно грибной шубой"
+                            },
+                            "weight": 275
+                        },
+                        {
+                            "id": 3782,
+                            "eating": {
+                                "id": 5,
+                                "title": "Ужин"
+                            },
+                            "dish": {
+                                "id": 1535,
+                                "title": "Индейка рубленная с овощами гриль"
+                            },
+                            "weight": 220
+                        }
+                    ]
+                },
+                {
+                    "day_number": 1,
+                    "day_menu": [
+                        {
+                            "id": 1861,
+                            "eating": {
+                                "id": 1,
+                                "title": "Завтрак"
+                            },
+                            "dish": {
+                                "id": 1321,
+                                "title": "Овсяная каша с бананом"
+                            },
+                            "weight": 205
+                        },
+                        {
+                            "id": 1862,
+                            "eating": {
+                                "id": 3,
+                                "title": "Обед"
+                            },
+                            "dish": {
+                                "id": 1323,
+                                "title": "Азу из индейки с яблоком и отварным рисом"
+                            },
+                            "weight": 270
+                        },
+                        {
+                            "id": 1863,
+                            "eating": {
+                                "id": 5,
+                                "title": "Ужин"
+                            },
+                            "dish": {
+                                "id": 1325,
+                                "title": "Шашлычки из курицы по- грузински"
+                            },
+                            "weight": 230
+                        }
+                    ]
+                }
+            ]
+        }
+      '''
+    }
+  }
+}

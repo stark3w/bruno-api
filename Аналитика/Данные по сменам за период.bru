@@ -1,0 +1,71 @@
+meta {
+  name: Данные по сменам за период
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{url}}/api/public/analytic/workdays/2025-01-01/2025-01-05
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Identifier: {{identifier}}
+  Application-key: {{token}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Геокодирование адреса в координаты
+}
+
+example {
+  name: Данные по сменам за период
+  
+  request: {
+    url: {{url}}/api/public/analytic/workdays/2025-02-01/2025-02-05
+    method: GET
+    mode: multipartForm
+    headers: {
+      Identifier: {{identifier}}
+      Application-key: {{token}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Server: nginx
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Vary: Accept-Encoding
+      X-Powered-By: PHP/8.1.30
+      Cache-Control: no-cache, private
+      Date: Wed, 05 Feb 2025 14:59:48 GMT
+      Access-Control-Allow-Origin: *
+      Content-Encoding: gzip
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "wd_orders_count": 41,
+            "wd_orders_sum": 33085,
+            "wd_products_sum": 13251.2,
+            "wd_pack_sum": 0,
+            "wd_delivery_sum": 0
+        }
+      '''
+    }
+  }
+}

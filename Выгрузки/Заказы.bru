@@ -1,0 +1,107 @@
+meta {
+  name: Заказы
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{url}}/api/public/report/orders
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Identifier: {{identifier}}
+  Application-key: {{token}}
+}
+
+body:multipart-form {
+  date_start: 01-09-2025
+  date_end: 01-09-2025
+}
+
+settings {
+  encodeUrl: true
+}
+
+example {
+  name: Заказы
+  
+  request: {
+    url: {{url}}/api/public/report/orders
+    method: POST
+    mode: multipartForm
+    headers: {
+      Identifier: {{identifier}}
+      Application-key: {{token}}
+    }
+  
+    body:multipart-form: {
+      date_start: 01-09-2025
+      date_end: 01-09-2025
+    }
+  }
+  
+  response: {
+    headers: {
+      Server: nginx
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Vary: Accept-Encoding
+      X-Powered-By: PHP/8.1.32
+      Cache-Control: no-cache, private
+      Date: Tue, 16 Sep 2025 14:40:36 GMT
+      Access-Control-Allow-Origin: *
+      Content-Encoding: gzip
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+            {
+                "order_id": 1,
+                "creation_date": "2025-09-01",
+                "client": {
+                    "id": 1,
+                    "name": "Имя Клиента",
+                    "phone": "+7 999 123 45 67"
+                },
+                "order_source": {
+                    "id": 1,
+                    "title": "Постоянные клиенты / Постоянные клиенты",
+                    "is_deleted": 0
+                },
+                "client_source": {
+                    "id": 2,
+                    "title": "Социальные сети / Телеграм",
+                    "is_deleted": 0
+                },
+                "address": "улица Молдавская, дом 1",
+                "shipment": "В пределах города",
+                "diet": "1500 кк",
+                "tariff": "Пробный",
+                "delivery_time": "12:00-14:00",
+                "pay_method": "Наличные",
+                "days_count": 12,
+                "first_delivery_date": "2025-09-01",
+                "last_delivery_date": "2025-09-12",
+                "deliveries_count": 6,
+                "discount_percent": 0,
+                "order_price": 180,
+                "promo_code": "",
+                "order_comment": "",
+                "menu_comment": "",
+                "inner_comment": ""
+            }
+        ]
+      '''
+    }
+  }
+}

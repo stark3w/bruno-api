@@ -1,0 +1,100 @@
+meta {
+  name: Получить меню
+  type: http
+  seq: 15
+}
+
+get {
+  url: {{url}}/api/public/ration/menu/142594
+  body: formUrlEncoded
+  auth: inherit
+}
+
+headers {
+  Identifier: {{identifier}}
+  Application-key: {{token}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Получить меню
+}
+
+example {
+  name: Меню
+  
+  request: {
+    url: {{url}}/api/public/ration/menu/142594
+    method: GET
+    mode: none
+    headers: {
+      Identifier: {{identifier}}
+      Application-key: {{token}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Server: nginx
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Vary: Accept-Encoding
+      X-Powered-By: PHP/8.1.27
+      Cache-Control: no-cache, private
+      Date: Tue, 28 May 2024 09:41:17 GMT
+      Access-Control-Allow-Origin: *
+      Content-Encoding: gzip
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+            [
+                {
+                    "id": 1,
+                    "eating": {
+                        "id": 1,
+                        "title": "Завтрак"
+                    },
+                    "dish": {
+                        "id": 1,
+                        "title": "Английский завтрак",
+                        "price": 0,
+                        "weight": 200,
+                        "d_kal": 300,
+                        "link": ""
+                    },
+                    "weight": 220
+                },
+                {
+                    "id": 2,
+                    "eating": {
+                        "id": 2,
+                        "title": "2-й завтрак"
+                    },
+                    "dish": {
+                        "id": 2,
+                        "title": "Смузи вишневый",
+                        "price": 0,
+                        "weight": 300,
+                        "d_kal": 300,
+                        "link": ""
+                    },
+                    "weight": 300
+                }
+            ]
+        ]
+      '''
+    }
+  }
+}

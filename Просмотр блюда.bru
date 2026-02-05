@@ -1,0 +1,170 @@
+meta {
+  name: Просмотр блюда
+  type: http
+  seq: 12
+}
+
+get {
+  url: https://crm.private-crm.ru/api/public/dishes
+  body: none
+  auth: inherit
+}
+
+headers {
+  Identifier: {{identifier}}
+  Application-key: {{token}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Список блюд
+}
+
+example {
+  name: Просмотр блюда
+  
+  request: {
+    url: {{url}}/api/public/dishes/1540?weight=200
+    method: GET
+    mode: none
+    params:query: {
+      weight: 200
+    }
+  
+    headers: {
+      Identifier: {{identifier}}
+      Application-key: {{token}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Server: nginx
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Vary: Accept-Encoding
+      Cache-Control: no-cache, private
+      Date: Mon, 16 Sep 2024 07:04:38 GMT
+      Access-Control-Allow-Origin: *
+      X-Frame-Options: SAMEORIGIN
+      X-XSS-Protection: 1; mode=block
+      X-Content-Type-Options: nosniff
+      Content-Encoding: gzip
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "id": 1540,
+            "title": "Азиатский салат",
+            "d_image_link_full": null,
+            "translations": [],
+            "weight": 200,
+            "d_kal": 178,
+            "d_belki": 16.22,
+            "d_jiry": 7.56,
+            "d_uglevody": 8.64,
+            "price": 0,
+            "net_price": 30.8953,
+            "max": 600,
+            "min": 1,
+            "step": 1,
+            "composite": 0,
+            "products": [
+                {
+                    "id": 488,
+                    "type": "pd",
+                    "trashed": 0,
+                    "title": "Куриная грудка (филе)",
+                    "brutto": 54.06,
+                    "netto": 54.06,
+                    "out": 32.44
+                },
+                {
+                    "id": 1447,
+                    "type": "pd",
+                    "trashed": 0,
+                    "title": "Соевый соус",
+                    "brutto": 2.16,
+                    "netto": 2.16,
+                    "out": 2.16
+                },
+                {
+                    "id": 2380,
+                    "type": "pd",
+                    "trashed": 0,
+                    "title": "Кунжут",
+                    "brutto": 3.24,
+                    "netto": 3.24,
+                    "out": 3.24
+                },
+                {
+                    "id": 1860,
+                    "type": "pd",
+                    "trashed": 0,
+                    "title": "Масло кунжутное нерафинированное",
+                    "brutto": 8.64,
+                    "netto": 8.64,
+                    "out": 8.64
+                },
+                {
+                    "id": 2384,
+                    "type": "pd",
+                    "trashed": 0,
+                    "title": "Фасоль стручковая",
+                    "brutto": 112.44,
+                    "netto": 112.44,
+                    "out": 112.44
+                },
+                {
+                    "id": 1314,
+                    "type": "pd",
+                    "trashed": 0,
+                    "title": "Редис",
+                    "brutto": 35.68,
+                    "netto": 35.68,
+                    "out": 35.68
+                },
+                {
+                    "id": 2412,
+                    "type": "pd",
+                    "trashed": 0,
+                    "title": "Огурцы",
+                    "brutto": 59.46,
+                    "netto": 53.52,
+                    "out": 53.52
+                },
+                {
+                    "id": 2467,
+                    "type": "pd",
+                    "trashed": 0,
+                    "title": "Зелень (петрушка и укроп)",
+                    "brutto": 15.14,
+                    "netto": 15.14,
+                    "out": 15.14
+                },
+                {
+                    "id": 1861,
+                    "type": "pd",
+                    "trashed": 0,
+                    "title": "Масло оливковое Extra Virgin",
+                    "brutto": 5.4,
+                    "netto": 5.4,
+                    "out": 5.4
+                }
+            ]
+        }
+      '''
+    }
+  }
+}

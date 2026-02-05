@@ -1,0 +1,99 @@
+meta {
+  name: Платежи в кассе
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{url}}/api/public/report/invoices/cash
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Identifier: {{identifier}}
+  Application-key: {{token}}
+}
+
+body:multipart-form {
+  in_datestart: 28-05-2025
+  in_dateend: 04-06-2025
+  ina_id: 
+  inc_id: 
+  op_id: 
+  u_id[]: 
+  u_create_id: 
+  unchecked: 
+  notpayed: 
+  offset: 
+}
+
+settings {
+  encodeUrl: true
+}
+
+example {
+  name: Платежи в кассе
+  
+  request: {
+    url: {{url}}/api/public/invoices
+    method: POST
+    mode: multipartForm
+    headers: {
+      Identifier: {{identifier}}
+      Application-key: {{token}}
+    }
+  
+    body:multipart-form: {
+      in_datestart: 28-05-2025
+      in_dateend: 04-06-2025
+      ina_id: 
+      inc_id: 
+      op_id: 
+      u_id[]: 
+      u_create_id: 
+      unchecked: 
+      notpayed: 
+      offset: 
+    }
+  }
+  
+  response: {
+    headers: {
+      Server: nginx
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Vary: Accept-Encoding
+      X-Powered-By: PHP/8.1.32
+      Cache-Control: no-cache, private
+      Date: Wed, 04 Jun 2025 06:40:41 GMT
+      Access-Control-Allow-Origin: *
+      Content-Encoding: gzip
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+            {
+                "id": 3048,
+                "article": "Реализация продукции",
+                "account": "Расчетный счет",
+                "income": "1111.00",
+                "outcome": "2222.00",
+                "client": "Test",
+                "pay_date": 1748946141,
+                "comment": "Test comment",
+                "created_at": 1748946141
+            }
+        ]
+      '''
+    }
+  }
+}

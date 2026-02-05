@@ -1,0 +1,141 @@
+meta {
+  name: Розница
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{url}}/webApi/orderRequests/create
+  body: multipartForm
+  auth: inherit
+}
+
+body:multipart-form {
+  identifier: {{identifier}}
+  webApiKey: {{token}}
+  name: Юлия
+  phone: +7 999 123-12-34
+  address_text: ул. Денежная, д. 3, кв. 6 (4 этаж)
+  comment: 
+  delivery_time_id: 2
+  delivery_time_name: 
+  order_source_id: 2
+  order_source_name: 
+  order_source_utm: 
+  project_id: 1
+  project_name: 
+  start_date: 2025-12-23
+  additional[Пол]: Женский
+  price: 250
+  is_retail_order: 1
+  retail_order_dishes[0][dish_id]: 1540
+  retail_order_dishes[0][price]: 120
+  retail_order_dishes[0][weight]: 50
+  retail_order_dishes[0][count]: 1
+  retail_order_dishes[1][dish_title]: Бефстроганов (новое блюдо)
+  retail_order_dishes[1][price]: 100
+  retail_order_dishes[1][weight]: 10
+  retail_order_dishes[1][count]: 2
+  count_person: 1
+}
+
+settings {
+  encodeUrl: true
+}
+
+example {
+  name: Розница
+  
+  request: {
+    url: {{url}}/webApi/orderRequests/create
+    method: POST
+    mode: multipartForm
+    body:multipart-form: {
+      identifier: {{identifier}}
+      webApiKey: {{token}}
+      name: Юлия
+      phone: +7 999 171-95-00
+      address_text: ул. Дорофеева, д. 3, кв. 6 (4 этаж)
+      comment: 
+      delivery_time_id: 2
+      delivery_time_name: 
+      order_source_id: 2
+      order_source_name: 
+      order_source_utm: 
+      project_id: 1
+      project_name: 
+      start_date: 2025-12-23
+      additional[Пол]: Женский
+      price: 250
+      is_retail_order: 1
+      retail_order_dishes[0][dish_id]: 1540
+      retail_order_dishes[0][price]: 120
+      retail_order_dishes[0][weight]: 50
+      retail_order_dishes[0][count]: 1
+      retail_order_dishes[1][dish_title]: Бефстроганов (новое блюдо)
+      retail_order_dishes[1][price]: 100
+      retail_order_dishes[1][weight]: 10
+      retail_order_dishes[1][count]: 2
+      count_person: 1
+    }
+  }
+  
+  response: {
+    headers: {
+      Server: nginx
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Vary: Accept-Encoding
+      X-Powered-By: PHP/8.1.32
+      Cache-Control: no-cache, private
+      Date: Thu, 15 Jan 2026 14:38:26 GMT
+      Access-Control-Allow-Origin: *
+      Set-Cookie: laravel_session=eyJpdiI6ImhES2pLVmt6ZmVsRGVGOXlSSUJ5RHc9PSIsInZhbHVlIjoiNmhna2YvdE1mbkUzTnBUMlBDUVd2dFA0MlJoM1pFZGJCR0JCbUh3cUc0ejExUGNybW91aWd2YU5ETU5qejdIeXNzbXRKQlZuQUJObkMzVGFhclYrVlVzQlJCTnd3ZVRScHNiWTl0bStOVkR3UnVrN3Z6ZnZHOGNYNVJUL0hobnEiLCJtYWMiOiI2NzUzMmU5ZjQ5OTQ3OTczZDk4ZGE4OGQ1ZThmYTM1N2ZkZDhjOWM0ZmZjNTYxOThiYzdjODk2M2ZkY2UzMjA5IiwidGFnIjoiIn0%3D; expires=Fri, 16 Jan 2026 14:38:26 GMT; Max-Age=86400; path=/; httponly; samesite=lax
+      Content-Encoding: gzip
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "status": "success",
+            "message": "Order request successfully added",
+            "request": {
+                "id": 81,
+                "user_id": 1515,
+                "user_name": "Юлия",
+                "user_phone": "+7 999 123-12-34",
+                "diet_id": 9999,
+                "tariff_id": 9999,
+                "project_id": 1,
+                "delivery_time_id": 2,
+                "user_address_id": 3283,
+                "start_date": "2025-12-23",
+                "end_date": null,
+                "days_count": 0,
+                "promocode": null,
+                "comment": "Стоимость: 250\r\nИсточник заказа: Инстаграм/ Масс\r\nВремя доставки: 20-22\r\n\r\nПол: Женский\r\nНе найденные блюда в меню:\r\nБефстроганов (новое блюдо), Цена: 100, 10 г., 2 шт.",
+                "count_person": "1",
+                "create_time": 1768487906,
+                "order_source_id": 2,
+                "retail_dishes": [
+                    {
+                        "dish_id": 1540,
+                        "dish_title": "Азиатский салат",
+                        "weight": "50",
+                        "price": "120",
+                        "count": "1"
+                    }
+                ]
+            }
+        }
+      '''
+    }
+  }
+}

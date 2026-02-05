@@ -1,0 +1,115 @@
+meta {
+  name: Калькулятор стоимости заказа
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{url}}/api/public/calc_price
+  body: formUrlEncoded
+  auth: inherit
+}
+
+headers {
+  Identifier: {{identifier}}
+  Application-key: {{token}}
+}
+
+body:form-urlencoded {
+  discount: 0
+  discount_sum: 0
+  diet_id: 10012
+  tariff_id: 10003
+  delivery_type: 1
+  activeDates: '''
+    [
+            {
+                "deliveryDate": "2023-10-02",
+                "cookingDate": "2023-10-02",
+                "eatDates": [
+                    "2023-10-02"
+                ]
+            },
+            {
+                "deliveryDate": "2023-10-03",
+                "cookingDate": "2023-10-03",
+                "eatDates": [
+                    "2023-10-03"
+                ]
+            }
+        ]
+  '''
+  menu_rations_multiplier: 1
+}
+
+settings {
+  encodeUrl: true
+}
+
+example {
+  name: Калькулятор стоимости дня
+  
+  request: {
+    url: http://mir.test/api/public/calc_price
+    method: POST
+    mode: formUrlEncoded
+    headers: {
+      Identifier: {{identifier}}
+      Application-key: {{token}}
+    }
+  
+    body:form-urlencoded: {
+      discount: 0
+      discount_sum: 0
+      diet_id: 10012
+      tariff_id: 10003
+      delivery_type: 1
+      activeDates: [
+              {
+                  "deliveryDate": "2023-10-02",
+                  "cookingDate": "2023-10-02",
+                  "eatDates": [
+                      "2023-10-02"
+                  ]
+              },
+              {
+                  "deliveryDate": "2023-10-03",
+                  "cookingDate": "2023-10-03",
+                  "eatDates": [
+                      "2023-10-03"
+                  ]
+              }
+          ]
+    }
+  }
+  
+  response: {
+    headers: {
+      Server: nginx
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      X-Powered-By: PHP/8.1.22
+      Cache-Control: no-cache, private
+      Date: Wed, 11 Oct 2023 11:33:09 GMT
+      Access-Control-Allow-Origin: *
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "delivery_price": 0,
+            "order_price": 1100,
+            "discount": 0,
+            "order_price_discount": 1100
+        }
+      '''
+    }
+  }
+}

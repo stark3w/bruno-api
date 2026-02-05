@@ -1,0 +1,583 @@
+meta {
+  name: Просмотреть день в заказе
+  type: http
+  seq: 12
+}
+
+get {
+  url: {{url}}/api/public/order/14/days/216
+  body: none
+  auth: inherit
+}
+
+headers {
+  Identifier: {{identifier}}
+  Application-key: {{token}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+example {
+  name: Просмотреть день в заказе
+  
+  request: {
+    url: {{url}}/api/public/order/14/days/216
+    method: GET
+    mode: none
+    headers: {
+      Identifier: {{identifier}}
+      Application-key: {{token}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Server: nginx
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Vary: Accept-Encoding
+      X-Powered-By: PHP/8.1.32
+      Cache-Control: no-cache, private
+      Date: Thu, 15 Jan 2026 12:06:37 GMT
+      Access-Control-Allow-Origin: *
+      Content-Encoding: gzip
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "address": {
+                "ua_id": 14,
+                "ua_adres": "Денежный переулок, 22, подъезд 1, этаж 8, кв. 22",
+                "ua_coordinates": "55.745463,37.58711",
+                "entrance": null,
+                "apartment": null,
+                "floor": null,
+                "comment": null
+            },
+            "diet": {
+                "id": 7,
+                "title": "3200 ккал",
+                "link": "https://crm.private-crm.ru/diets/7",
+                "active": 1,
+                "op_id": 1,
+                "sortindex": 6
+            },
+            "tariff": {
+                "id": 4,
+                "title": "5 дней",
+                "price": [
+                    {
+                        "ddp_id": 28,
+                        "dd_id": 3,
+                        "dk_id": 4,
+                        "ddp_price": 1100,
+                        "ddp_netpricemax": 330,
+                        "ddp_packprice": 119,
+                        "u_update": 23,
+                        "v_update": 1711554209,
+                        "u_create": 1,
+                        "v_create": 1587821722,
+                        "do_id": 0,
+                        "enable": 1
+                    },
+                    {
+                        "ddp_id": 30,
+                        "dd_id": 12,
+                        "dk_id": 4,
+                        "ddp_price": 0,
+                        "ddp_netpricemax": 0,
+                        "ddp_packprice": 0,
+                        "u_update": 0,
+                        "v_update": 0,
+                        "u_create": 1,
+                        "v_create": 1587822387,
+                        "do_id": 0,
+                        "enable": 1
+                    },
+                    {
+                        "ddp_id": 32,
+                        "dd_id": 1,
+                        "dk_id": 4,
+                        "ddp_price": 700,
+                        "ddp_netpricemax": 198,
+                        "ddp_packprice": 73,
+                        "u_update": 23,
+                        "v_update": 1711554209,
+                        "u_create": 1,
+                        "v_create": 1587822387,
+                        "do_id": 0,
+                        "enable": 1
+                    },
+                    {
+                        "ddp_id": 34,
+                        "dd_id": 2,
+                        "dk_id": 4,
+                        "ddp_price": 900,
+                        "ddp_netpricemax": 264,
+                        "ddp_packprice": 96,
+                        "u_update": 23,
+                        "v_update": 1711554209,
+                        "u_create": 1,
+                        "v_create": 1587822387,
+                        "do_id": 0,
+                        "enable": 1
+                    },
+                    {
+                        "ddp_id": 36,
+                        "dd_id": 9,
+                        "dk_id": 4,
+                        "ddp_price": 0,
+                        "ddp_netpricemax": 0,
+                        "ddp_packprice": 0,
+                        "u_update": 0,
+                        "v_update": 0,
+                        "u_create": 1,
+                        "v_create": 1587822387,
+                        "do_id": 0,
+                        "enable": 1
+                    },
+                    {
+                        "ddp_id": 38,
+                        "dd_id": 4,
+                        "dk_id": 4,
+                        "ddp_price": 1300,
+                        "ddp_netpricemax": 400,
+                        "ddp_packprice": 131,
+                        "u_update": 23,
+                        "v_update": 1711554209,
+                        "u_create": 1,
+                        "v_create": 1587822387,
+                        "do_id": 0,
+                        "enable": 1
+                    },
+                    {
+                        "ddp_id": 40,
+                        "dd_id": 5,
+                        "dk_id": 4,
+                        "ddp_price": 1500,
+                        "ddp_netpricemax": 550,
+                        "ddp_packprice": 139,
+                        "u_update": 23,
+                        "v_update": 1711554209,
+                        "u_create": 1,
+                        "v_create": 1587822387,
+                        "do_id": 0,
+                        "enable": 1
+                    },
+                    {
+                        "ddp_id": 42,
+                        "dd_id": 7,
+                        "dk_id": 4,
+                        "ddp_price": 1700,
+                        "ddp_netpricemax": 704,
+                        "ddp_packprice": 158,
+                        "u_update": 23,
+                        "v_update": 1711554209,
+                        "u_create": 1,
+                        "v_create": 1587822387,
+                        "do_id": 0,
+                        "enable": 1
+                    },
+                    {
+                        "ddp_id": 44,
+                        "dd_id": 8,
+                        "dk_id": 4,
+                        "ddp_price": 850,
+                        "ddp_netpricemax": 500,
+                        "ddp_packprice": 98,
+                        "u_update": 0,
+                        "v_update": 0,
+                        "u_create": 1,
+                        "v_create": 1587822387,
+                        "do_id": 0,
+                        "enable": 1
+                    },
+                    {
+                        "ddp_id": 46,
+                        "dd_id": 10,
+                        "dk_id": 4,
+                        "ddp_price": 0,
+                        "ddp_netpricemax": 0,
+                        "ddp_packprice": 0,
+                        "u_update": 0,
+                        "v_update": 0,
+                        "u_create": 1,
+                        "v_create": 1587822387,
+                        "do_id": 0,
+                        "enable": 1
+                    },
+                    {
+                        "ddp_id": 48,
+                        "dd_id": 11,
+                        "dk_id": 4,
+                        "ddp_price": 0,
+                        "ddp_netpricemax": 0,
+                        "ddp_packprice": 0,
+                        "u_update": 0,
+                        "v_update": 0,
+                        "u_create": 1,
+                        "v_create": 1587822387,
+                        "do_id": 0,
+                        "enable": 1
+                    },
+                    {
+                        "ddp_id": 50,
+                        "dd_id": 0,
+                        "dk_id": 4,
+                        "ddp_price": 0,
+                        "ddp_netpricemax": 0,
+                        "ddp_packprice": 0,
+                        "u_update": 0,
+                        "v_update": 0,
+                        "u_create": 1,
+                        "v_create": 1587822387,
+                        "do_id": 0,
+                        "enable": 1
+                    },
+                    {
+                        "ddp_id": 52,
+                        "dd_id": 6,
+                        "dk_id": 4,
+                        "ddp_price": 0,
+                        "ddp_netpricemax": 0,
+                        "ddp_packprice": 0,
+                        "u_update": 0,
+                        "v_update": 0,
+                        "u_create": 1,
+                        "v_create": 1587822387,
+                        "do_id": 0,
+                        "enable": 1
+                    },
+                    {
+                        "ddp_id": 83,
+                        "dd_id": 13,
+                        "dk_id": 4,
+                        "ddp_price": 600,
+                        "ddp_netpricemax": 0,
+                        "ddp_packprice": 0,
+                        "u_update": 23,
+                        "v_update": 1711554209,
+                        "u_create": 1,
+                        "v_create": 1591613754,
+                        "do_id": 0,
+                        "enable": 1
+                    },
+                    {
+                        "ddp_id": 89,
+                        "dd_id": 14,
+                        "dk_id": 4,
+                        "ddp_price": 1150,
+                        "ddp_netpricemax": 0,
+                        "ddp_packprice": 0,
+                        "u_update": 0,
+                        "v_update": 0,
+                        "u_create": 1,
+                        "v_create": 1597568684,
+                        "do_id": 0,
+                        "enable": 1
+                    },
+                    {
+                        "ddp_id": 95,
+                        "dd_id": 15,
+                        "dk_id": 4,
+                        "ddp_price": 1,
+                        "ddp_netpricemax": 0,
+                        "ddp_packprice": 0,
+                        "u_update": 0,
+                        "v_update": 0,
+                        "u_create": 334,
+                        "v_create": 1608971254,
+                        "do_id": 0,
+                        "enable": 1
+                    },
+                    {
+                        "ddp_id": 101,
+                        "dd_id": 16,
+                        "dk_id": 4,
+                        "ddp_price": 1200,
+                        "ddp_netpricemax": 330,
+                        "ddp_packprice": 0,
+                        "u_update": 23,
+                        "v_update": 1711554209,
+                        "u_create": 334,
+                        "v_create": 1610202613,
+                        "do_id": 0,
+                        "enable": 1
+                    },
+                    {
+                        "ddp_id": 107,
+                        "dd_id": 17,
+                        "dk_id": 4,
+                        "ddp_price": 1000,
+                        "ddp_netpricemax": 265,
+                        "ddp_packprice": 0,
+                        "u_update": 23,
+                        "v_update": 1711554209,
+                        "u_create": 334,
+                        "v_create": 1610202878,
+                        "do_id": 0,
+                        "enable": 1
+                    },
+                    {
+                        "ddp_id": 143,
+                        "dd_id": 18,
+                        "dk_id": 4,
+                        "ddp_price": 800,
+                        "ddp_netpricemax": 0,
+                        "ddp_packprice": 0,
+                        "u_update": 23,
+                        "v_update": 1711554209,
+                        "u_create": 334,
+                        "v_create": 1625651162,
+                        "do_id": 0,
+                        "enable": 1
+                    },
+                    {
+                        "ddp_id": 152,
+                        "dd_id": 19,
+                        "dk_id": 4,
+                        "ddp_price": 1600,
+                        "ddp_netpricemax": 0,
+                        "ddp_packprice": 0,
+                        "u_update": 0,
+                        "v_update": 0,
+                        "u_create": 334,
+                        "v_create": 1639849834,
+                        "do_id": 0,
+                        "enable": 1
+                    },
+                    {
+                        "ddp_id": 160,
+                        "dd_id": 20,
+                        "dk_id": 4,
+                        "ddp_price": 1,
+                        "ddp_netpricemax": 0,
+                        "ddp_packprice": 0,
+                        "u_update": 0,
+                        "v_update": 0,
+                        "u_create": 334,
+                        "v_create": 1639850548,
+                        "do_id": 0,
+                        "enable": 1
+                    },
+                    {
+                        "ddp_id": 168,
+                        "dd_id": 21,
+                        "dk_id": 4,
+                        "ddp_price": 1350,
+                        "ddp_netpricemax": 0,
+                        "ddp_packprice": 0,
+                        "u_update": 0,
+                        "v_update": 0,
+                        "u_create": 334,
+                        "v_create": 1639850731,
+                        "do_id": 0,
+                        "enable": 1
+                    },
+                    {
+                        "ddp_id": 176,
+                        "dd_id": 22,
+                        "dk_id": 4,
+                        "ddp_price": 1450,
+                        "ddp_netpricemax": 0,
+                        "ddp_packprice": 0,
+                        "u_update": 0,
+                        "v_update": 0,
+                        "u_create": 334,
+                        "v_create": 1639850857,
+                        "do_id": 0,
+                        "enable": 1
+                    },
+                    {
+                        "ddp_id": 184,
+                        "dd_id": 23,
+                        "dk_id": 4,
+                        "ddp_price": 1350,
+                        "ddp_netpricemax": 0,
+                        "ddp_packprice": 0,
+                        "u_update": 0,
+                        "v_update": 0,
+                        "u_create": 334,
+                        "v_create": 1639851017,
+                        "do_id": 0,
+                        "enable": 1
+                    },
+                    {
+                        "ddp_id": 192,
+                        "dd_id": 24,
+                        "dk_id": 4,
+                        "ddp_price": 2400,
+                        "ddp_netpricemax": 0,
+                        "ddp_packprice": 0,
+                        "u_update": 0,
+                        "v_update": 0,
+                        "u_create": 334,
+                        "v_create": 1642846394,
+                        "do_id": 0,
+                        "enable": 1
+                    },
+                    {
+                        "ddp_id": 200,
+                        "dd_id": 25,
+                        "dk_id": 4,
+                        "ddp_price": 1750,
+                        "ddp_netpricemax": 0,
+                        "ddp_packprice": 0,
+                        "u_update": 0,
+                        "v_update": 0,
+                        "u_create": 334,
+                        "v_create": 1642846716,
+                        "do_id": 0,
+                        "enable": 1
+                    },
+                    {
+                        "ddp_id": 208,
+                        "dd_id": 26,
+                        "dk_id": 4,
+                        "ddp_price": 3990,
+                        "ddp_netpricemax": 0,
+                        "ddp_packprice": 0,
+                        "u_update": 0,
+                        "v_update": 0,
+                        "u_create": 334,
+                        "v_create": 1642846765,
+                        "do_id": 0,
+                        "enable": 1
+                    },
+                    {
+                        "ddp_id": 216,
+                        "dd_id": 27,
+                        "dk_id": 4,
+                        "ddp_price": 1300,
+                        "ddp_netpricemax": 0,
+                        "ddp_packprice": 0,
+                        "u_update": 0,
+                        "v_update": 0,
+                        "u_create": 334,
+                        "v_create": 1642846822,
+                        "do_id": 0,
+                        "enable": 1
+                    },
+                    {
+                        "ddp_id": 224,
+                        "dd_id": 28,
+                        "dk_id": 4,
+                        "ddp_price": 2400,
+                        "ddp_netpricemax": 0,
+                        "ddp_packprice": 0,
+                        "u_update": 0,
+                        "v_update": 0,
+                        "u_create": 334,
+                        "v_create": 1642846867,
+                        "do_id": 0,
+                        "enable": 1
+                    },
+                    {
+                        "ddp_id": 232,
+                        "dd_id": 29,
+                        "dk_id": 4,
+                        "ddp_price": 1750,
+                        "ddp_netpricemax": 0,
+                        "ddp_packprice": 0,
+                        "u_update": 0,
+                        "v_update": 0,
+                        "u_create": 334,
+                        "v_create": 1642846913,
+                        "do_id": 0,
+                        "enable": 1
+                    },
+                    {
+                        "ddp_id": 327,
+                        "dd_id": 30,
+                        "dk_id": 4,
+                        "ddp_price": 500,
+                        "ddp_netpricemax": 0,
+                        "ddp_packprice": 0,
+                        "u_update": 23,
+                        "v_update": 1711554209,
+                        "u_create": 334,
+                        "v_create": 1652939860,
+                        "do_id": 0,
+                        "enable": 1
+                    }
+                ],
+                "auto_days": 0,
+                "min_days": 5,
+                "max_days": 100,
+                "link": "http://localhost/tariff/4/edit",
+                "end_date": null
+            },
+            "menu": [
+                {
+                    "id": 1488,
+                    "eating": {
+                        "id": 1,
+                        "title": "Завтрак"
+                    },
+                    "dish": {
+                        "id": 1438,
+                        "title": "Куриное филе в маринаде с овощами и рисом"
+                    },
+                    "weight": 405,
+                    "replacement": {
+                        "original_dish": {
+                            "id": 1354,
+                            "title": "Пшенная сливочная каша с яблоком"
+                        },
+                        "original_weight": 350
+                    },
+                    "excludes": null
+                },
+                {
+                    "id": 1494,
+                    "eating": {
+                        "id": 7,
+                        "title": "Напиток"
+                    },
+                    "dish": {
+                        "id": 1340,
+                        "title": "Яблочный Смузи"
+                    },
+                    "weight": 300,
+                    "replacement": null,
+                    "excludes": {
+                        "dish_excluded": false,
+                        "excluded_products": {
+                            "25": {
+                                "title": "Яблоки Гренни",
+                                "deleted": 0
+                            }
+                        },
+                        "excluded_halfdishes": [],
+                        "has_excludes": true
+                    }
+                }
+            ],
+            "eat_date": "2026-01-16",
+            "delivery_date": "2026-01-15",
+            "cooking_date": "2026-01-15",
+            "deliveryTime": {
+                "id": 3,
+                "title": "21:00-23:00",
+                "type": "EVENING",
+                "sort": 3,
+                "color": "purple"
+            },
+            "courier": null,
+            "odt_id": 3,
+            "ds_id": 1
+        }
+      '''
+    }
+  }
+}

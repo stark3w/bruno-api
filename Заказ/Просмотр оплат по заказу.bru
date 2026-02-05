@@ -1,0 +1,69 @@
+meta {
+  name: Просмотр оплат по заказу
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{url}}/api/public/order/3797/payment
+  body: none
+  auth: inherit
+}
+
+headers {
+  Identifier: {{identifier}}
+  Application-key: {{token}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+example {
+  name: Просмотр оплат по заказу
+  
+  request: {
+    url: {{url}}/api/public/order/3797/payment
+    method: GET
+    mode: none
+    headers: {
+      Identifier: {{identifier}}
+      Application-key: {{token}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Server: nginx
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Vary: Accept-Encoding
+      Cache-Control: no-cache, private
+      Date: Mon, 11 Dec 2023 08:59:00 GMT
+      Access-Control-Allow-Origin: *
+      X-Frame-Options: SAMEORIGIN
+      X-XSS-Protection: 1; mode=block
+      X-Content-Type-Options: nosniff
+      Content-Encoding: gzip
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+            {
+                "id": 3048,
+                "type": "DEB",
+                "sum": "2000.00"
+            }
+        ]
+      '''
+    }
+  }
+}

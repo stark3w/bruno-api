@@ -1,0 +1,72 @@
+meta {
+  name: Проверка промокода
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{url}}/api/public/user/34/promocode/check
+  body: formUrlEncoded
+  auth: inherit
+}
+
+headers {
+  Identifier: {{identifier}}
+  Application-key: {{token}}
+}
+
+body:form-urlencoded {
+  promocode: DKZEZV
+}
+
+settings {
+  encodeUrl: true
+}
+
+example {
+  name: Проверка промокода
+  
+  request: {
+    url: {{url}}/api/public/user/34/promocode/check
+    method: POST
+    mode: formUrlEncoded
+    headers: {
+      Identifier: {{identifier}}
+      Application-key: {{token}}
+    }
+  
+    body:form-urlencoded: {
+      promocode: DKZEZV
+    }
+  }
+  
+  response: {
+    headers: {
+      Server: nginx
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Vary: Accept-Encoding
+      X-Powered-By: PHP/8.1.26
+      Cache-Control: no-cache, private
+      Date: Thu, 08 Feb 2024 13:55:20 GMT
+      Access-Control-Allow-Origin: *
+      Content-Encoding: gzip
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "type": "percent",
+            "value": 10
+        }
+      '''
+    }
+  }
+}

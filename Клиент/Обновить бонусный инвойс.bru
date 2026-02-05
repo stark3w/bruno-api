@@ -1,0 +1,26 @@
+meta {
+  name: Обновить бонусный инвойс
+  type: http
+  seq: 11
+}
+
+put {
+  url: {{url}}/api/public/user/26/payment/7337
+  body: formUrlEncoded
+  auth: inherit
+}
+
+headers {
+  Identifier: {{identifier}}
+  Application-key: {{token}}
+}
+
+body:form-urlencoded {
+  sum: 300
+  operation: DEB_BONUS
+  description: 
+}
+
+settings {
+  encodeUrl: true
+}

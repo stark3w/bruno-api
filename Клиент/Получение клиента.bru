@@ -1,0 +1,140 @@
+meta {
+  name: Получение клиента
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{url}}/api/public/user/1
+  body: none
+  auth: inherit
+}
+
+headers {
+  Identifier: {{identifier}}
+  Application-key: {{token}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+example {
+  name: Получение клиента
+  
+  request: {
+    url: {{url}}/api/public/user/1
+    method: GET
+    mode: none
+    headers: {
+      Identifier: {{identifier}}
+      Application-key: {{token}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Server: nginx
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Vary: Accept-Encoding
+      X-Powered-By: PHP/8.1.31
+      Cache-Control: no-cache, private
+      Date: Tue, 11 Mar 2025 13:58:22 GMT
+      Access-Control-Allow-Origin: *
+      Content-Encoding: gzip
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "id": 1,
+            "name": "Тестовый клиент",
+            "email": null,
+            "u_sex_id": 0,
+            "v_birthday": null,
+            "phone": "+7 999 123-12-34",
+            "contacts": [],
+            "adr": "микрорайон Искра, Иркутск, Россия улица Ленина, 1",
+            "adrs": [
+                {
+                    "ua_id": 3,
+                    "ua_adres": "микрорайон Искра, Иркутск, Россия улица Ленина, 1",
+                    "ua_coordinates": "52.341905,104.34984",
+                    "entrance": null,
+                    "apartment": null,
+                    "floor": null,
+                    "comment": null
+                }
+            ],
+            "stopProducts": [
+                {
+                    "id": 2796,
+                    "title": "Пшенная каша с тыквой",
+                    "price": 220,
+                    "type": "product",
+                    "deleted": 0
+                }
+            ],
+            "stopDishes": [
+                {
+                    "id": 2,
+                    "title": "Салат \"Оливье\"",
+                    "price": 0,
+                    "net_price": 50,
+                    "weight": 150,
+                    "d_image_link_full": null,
+                    "cooking_title": "Подается в холодном виде",
+                    "d_kal": 200,
+                    "d_belki": 6.73,
+                    "d_jiry": 13.27,
+                    "d_uglevody": 16.73,
+                    "d_description": null,
+                    "translations": []
+                }
+            ],
+            "stopProductsGroups": [
+                {
+                    "id": 1000101,
+                    "title": "Группа исключений: Без гречки",
+                    "price": 0,
+                    "type": "product-group",
+                    "products_ids": [
+                        3076
+                    ],
+                    "deleted": false
+                }
+            ],
+            "stopDishesGroups": [
+                {
+                    "id": 1,
+                    "title": "Без борща",
+                    "trashed": false,
+                    "dish_ids": [
+                        3
+                    ],
+                    "replacement_ids": []
+                }
+            ],
+            "bonus_from_payment": 0,
+            "maximum_bonus_payment": 0,
+            "is_discount_regular": 1,
+            "comment_manager": null,
+            "comment_description": null,
+            "comment_delivery": null,
+            "comment_user": null,
+            "discount": 0,
+            "bonus_balance": 0,
+            "op_id": 1
+        }
+      '''
+    }
+  }
+}

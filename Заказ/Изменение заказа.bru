@@ -1,0 +1,414 @@
+meta {
+  name: Изменение заказа
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{url}}/api/public/order/{order_id}
+  body: formUrlEncoded
+  auth: inherit
+}
+
+headers {
+  Identifier: {{identifier}}
+  Application-key: {{token}}
+}
+
+body:form-urlencoded {
+  o_comment: код домофона #1234
+  o_comment_inner: Комментарий для менеджера
+  o_discount: 10
+  o_discount_sum: 100
+  o_method_pay: 1
+  synchronize_client_comments: 1
+  menu_comment: Текст комментария
+  synchronize_client_excludes: 1
+  stop_products[]: 123
+  stop_products_groups[]: 1
+  stop_dishes[]: 123
+  stop_dishes_groups[]: 1
+}
+
+settings {
+  encodeUrl: true
+}
+
+example {
+  name: Изменение заказа
+  
+  request: {
+    url: {{url}}/api/public/order/{order_id}
+    method: PUT
+    mode: formUrlEncoded
+    headers: {
+      Identifier: {{identifier}}
+      Application-key: {{token}}
+    }
+  
+    body:form-urlencoded: {
+      o_comment: код домофона #1234
+      o_comment_inner: Комментарий для менеджера
+      o_discount: 10
+      o_discount_sum: 100
+      o_method_pay: 1
+      synchronize_client_comments: 1
+      menu_comment: Текст комментария
+      synchronize_client_excludes: 1
+      stop_products[]: 123
+      stop_products_groups[]: 1
+      stop_dishes[]: 123
+      stop_dishes_groups[]: 1
+    }
+  }
+  
+  response: {
+    headers: {
+      Server: nginx
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Vary: Accept-Encoding
+      X-Powered-By: PHP/8.1.31
+      Cache-Control: no-cache, private
+      Date: Mon, 02 Jun 2025 09:21:02 GMT
+      Access-Control-Allow-Origin: *
+      Content-Encoding: gzip
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "id": 6,
+            "discount": "10",
+            "deliveryType": {
+                "id": 1,
+                "title": "Бесплатная в пределах города (0 р.)",
+                "price": 0
+            },
+            "delivery_time": {
+                "id": 1,
+                "title": "19-21",
+                "type": "EVENING",
+                "sort": 1,
+                "color": "blue"
+            },
+            "deliverySchedule": {
+                "id": 10,
+                "do_id": 1,
+                "title": "Расписание",
+                "type": "skipday",
+                "weekdays": null,
+                "days": 0,
+                "rations": 1,
+                "deleted_at": null,
+                "created_at": "2022-04-07T03:55:14.000000Z",
+                "updated_at": "2023-05-11T11:37:49.000000Z",
+                "cooking": 0,
+                "feeds_next_day": 0
+            },
+            "shipment": {
+                "id": 1,
+                "title": "Бесплатная в пределах города",
+                "price": 0,
+                "zones": null,
+                "all_zones": []
+            },
+            "address": {
+                "ua_id": 16,
+                "external_id": 0,
+                "title": "ул. Ленина, дом № 2",
+                "link": "https://crm.private-crm.ru/clients/address/16",
+                "coordinates": "",
+                "is_deleted": 0,
+                "ua_adres": "ул. Ленина, дом № 2",
+                "entrance": null,
+                "apartment": null,
+                "floor": null,
+                "comment": null
+            },
+            "diet": {
+                "id": 10001,
+                "title": "Диета 1",
+                "link": "https://crm.private-crm.ru/diets/10001",
+                "active": 1,
+                "op_id": 0,
+                "sortindex": 1
+            },
+            "days": [
+                {
+                    "id": 19,
+                    "order_id": 6,
+                    "od_date": "2023-09-02",
+                    "date": "2023-09-02",
+                    "eat_date": "2023-09-02",
+                    "cooking_date": "2023-09-02",
+                    "day_of_week": "сб",
+                    "day_num": 1,
+                    "diet_day_num": 11,
+                    "order_day_num": 1,
+                    "day_position": 1,
+                    "ua_id": 16,
+                    "courier_comment": "",
+                    "price": 0,
+                    "od_price": null,
+                    "od_stat_price": 0,
+                    "delivery_price": 0,
+                    "original_price": 0,
+                    "original_delivery_price": 0,
+                    "discount_percent": "10",
+                    "discount_percent_sum": 0,
+                    "diet_price": 0,
+                    "packprice": 0,
+                    "dishes": [
+                        {
+                            "id": 87,
+                            "eating": null,
+                            "dish": {
+                                "id": 1480,
+                                "title": "Блюдо 1",
+                                "price": 0,
+                                "weight": 250,
+                                "d_kal": 122,
+                                "link": "https://crm.private-crm.ru/dishes/1480/edit"
+                            },
+                            "weight": 250,
+                            "final_price": 0,
+                            "price": 0,
+                            "discount_percent_sum": 0,
+                            "discount_percent": 0
+                        },
+                        {
+                            "id": 88,
+                            "eating": null,
+                            "dish": {
+                                "id": 918,
+                                "title": "Блюдо 2",
+                                "price": 0,
+                                "weight": 230,
+                                "d_kal": 141.73913043478,
+                                "link": "https://crm.private-crm.ru/dishes/918/edit"
+                            },
+                            "weight": 230,
+                            "final_price": 0,
+                            "price": 0,
+                            "discount_percent_sum": 0,
+                            "discount_percent": 0
+                        }
+                    ],
+                    "delivery_time": null,
+                    "shipment": null,
+                    "address": null,
+                    "diet": null,
+                    "tariff": null,
+                    "is_block": "N",
+                    "cooking": 0,
+                    "feeds_next_day": 0,
+                    "belki": 74.01,
+                    "jiry": 47.46,
+                    "kkal": 1420,
+                    "uglevody": 169.92,
+                    "menu_hash": "1_918_230 1_1480_250 ",
+                    "workdesk_link": "/d29ya2Rlc2sjMjAyMy0wOS0wMiNkZWxpdmVyeV9zaG93IzAjIyNjM2Y4OTYyZWY0Mzg0ZTVlNjFmZWU0NmIzOTQxMjQ1Mw==",
+                    "link": "https://crm.private-crm.ru/orderDay/19",
+                    "print_sticker_link": "/d29ya2Rlc2sjI29kYXlfc3RpY2t5X3ByaW50IzE5IyMjMWVmZDE5NzU4YjhlODcyMGZjMDU1MjFhYTY4NjQ4MWU=",
+                    "print_link": "https://crm.private-crm.ru/print/orderDayBlank/19"
+                }
+            ],
+            "user_id": 40,
+            "tariff": {
+                "id": 10001,
+                "title": "Тариф 1",
+                "price": [
+                    {
+                        "ddp_id": 3,
+                        "dd_id": 10002,
+                        "dk_id": 10001,
+                        "ddp_price": 1200,
+                        "ddp_netpricemax": 0,
+                        "ddp_packprice": 0,
+                        "u_update": 24,
+                        "v_update": 1746173718,
+                        "u_create": 24,
+                        "v_create": 1746173697,
+                        "do_id": 0,
+                        "enable": 1
+                    },
+                    {
+                        "ddp_id": 4,
+                        "dd_id": 10001,
+                        "dk_id": 10001,
+                        "ddp_price": 0,
+                        "ddp_netpricemax": 0,
+                        "ddp_packprice": 0,
+                        "u_update": 24,
+                        "v_update": 1746173718,
+                        "u_create": 24,
+                        "v_create": 1746173697,
+                        "do_id": 0,
+                        "enable": 0
+                    },
+                    {
+                        "ddp_id": 5,
+                        "dd_id": 10004,
+                        "dk_id": 10001,
+                        "ddp_price": 0,
+                        "ddp_netpricemax": 0,
+                        "ddp_packprice": 0,
+                        "u_update": 24,
+                        "v_update": 1746173718,
+                        "u_create": 24,
+                        "v_create": 1746173697,
+                        "do_id": 0,
+                        "enable": 0
+                    },
+                    {
+                        "ddp_id": 6,
+                        "dd_id": 10003,
+                        "dk_id": 10001,
+                        "ddp_price": 0,
+                        "ddp_netpricemax": 0,
+                        "ddp_packprice": 0,
+                        "u_update": 24,
+                        "v_update": 1746173718,
+                        "u_create": 24,
+                        "v_create": 1746173697,
+                        "do_id": 0,
+                        "enable": 0
+                    },
+                    {
+                        "ddp_id": 7,
+                        "dd_id": 10006,
+                        "dk_id": 10001,
+                        "ddp_price": 0,
+                        "ddp_netpricemax": 0,
+                        "ddp_packprice": 0,
+                        "u_update": 24,
+                        "v_update": 1746173718,
+                        "u_create": 24,
+                        "v_create": 1746173697,
+                        "do_id": 0,
+                        "enable": 0
+                    },
+                    {
+                        "ddp_id": 8,
+                        "dd_id": 10005,
+                        "dk_id": 10001,
+                        "ddp_price": 0,
+                        "ddp_netpricemax": 0,
+                        "ddp_packprice": 0,
+                        "u_update": 24,
+                        "v_update": 1746173718,
+                        "u_create": 24,
+                        "v_create": 1746173697,
+                        "do_id": 0,
+                        "enable": 0
+                    },
+                    {
+                        "ddp_id": 9,
+                        "dd_id": 10008,
+                        "dk_id": 10001,
+                        "ddp_price": 0,
+                        "ddp_netpricemax": 0,
+                        "ddp_packprice": 0,
+                        "u_update": 24,
+                        "v_update": 1746173718,
+                        "u_create": 24,
+                        "v_create": 1746173697,
+                        "do_id": 0,
+                        "enable": 0
+                    },
+                    {
+                        "ddp_id": 10,
+                        "dd_id": 10007,
+                        "dk_id": 10001,
+                        "ddp_price": 0,
+                        "ddp_netpricemax": 0,
+                        "ddp_packprice": 0,
+                        "u_update": 24,
+                        "v_update": 1746173718,
+                        "u_create": 24,
+                        "v_create": 1746173697,
+                        "do_id": 0,
+                        "enable": 0
+                    },
+                    {
+                        "ddp_id": 91,
+                        "dd_id": 10009,
+                        "dk_id": 10001,
+                        "ddp_price": 0,
+                        "ddp_netpricemax": 0,
+                        "ddp_packprice": 0,
+                        "u_update": 0,
+                        "v_update": 0,
+                        "u_create": 24,
+                        "v_create": 1748502946,
+                        "do_id": 0,
+                        "enable": 0
+                    },
+                    {
+                        "ddp_id": 102,
+                        "dd_id": 10010,
+                        "dk_id": 10001,
+                        "ddp_price": 1200,
+                        "ddp_netpricemax": 0,
+                        "ddp_packprice": 0,
+                        "u_update": 0,
+                        "v_update": 0,
+                        "u_create": 24,
+                        "v_create": 1748515062,
+                        "do_id": 0,
+                        "enable": 0
+                    },
+                    {
+                        "ddp_id": 113,
+                        "dd_id": 10011,
+                        "dk_id": 10001,
+                        "ddp_price": 0,
+                        "ddp_netpricemax": 0,
+                        "ddp_packprice": 0,
+                        "u_update": 24,
+                        "v_update": 1746173718,
+                        "u_create": 24,
+                        "v_create": 1746173697,
+                        "do_id": 0,
+                        "enable": 0
+                    }
+                ],
+                "auto_days": 0,
+                "min_days": 1,
+                "max_days": 1,
+                "link": "https://crm.private-crm.ru/tariff/10001/edit"
+            },
+            "stop_dishes": [
+                123
+            ],
+            "stop_products": [
+                123
+            ],
+            "stop_products_groups": [],
+            "stop_dishes_groups": [],
+            "menu_comment": "Текст комментария",
+            "user_data": {
+                "menu_comment": "Текст комментария",
+                "stop_dishes": [
+                    123
+                ],
+                "stop_dishes_groups": [],
+                "stop_products": [
+                    123
+                ],
+                "stop_products_groups": []
+            },
+            "created_at": "2024-01-01"
+        }
+      '''
+    }
+  }
+}

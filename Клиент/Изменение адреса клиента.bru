@@ -1,0 +1,97 @@
+meta {
+  name: Изменение адреса клиента
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{url}}/api/public/user/{user_id}/address
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Identifier: {{identifier}}
+  Application-key: {{token}}
+}
+
+body:multipart-form {
+  address_id: 3235
+  ua_adres: test
+  ua_coordinates: 
+  entrance: 
+  floor: 
+  appartment: 
+  comment: 
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  {id} - id клиента
+}
+
+example {
+  name: Изменение адреса клиента
+  
+  request: {
+    url: https://crm.private-crm.ru/api/public/user/{id}/address
+    method: POST
+    mode: multipartForm
+    headers: {
+      Identifier: {{identifier}}
+      Application-key: {{token}}
+    }
+  
+    body:multipart-form: {
+      address_id: 
+      ua_adres: 
+      ua_coordinates: 
+      entrance: 
+      floor: 
+      appartment: 
+      comment: 
+    }
+  }
+  
+  response: {
+    headers: {
+      Server: nginx
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Vary: Accept-Encoding
+      Cache-Control: no-cache, private
+      Date: Fri, 06 Oct 2023 12:52:19 GMT
+      Access-Control-Allow-Origin: *
+      X-Frame-Options: SAMEORIGIN
+      X-XSS-Protection: 1; mode=block
+      X-Content-Type-Options: nosniff
+      Content-Encoding: gzip
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+            {
+                "ua_id": 3235,
+                "ua_adres": "test",
+                "ua_coordinates": null,
+                "entrance": null,
+                "apartment": null,
+                "floor": null,
+                "comment": null
+            }
+        ]
+      '''
+    }
+  }
+}

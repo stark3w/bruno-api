@@ -1,0 +1,137 @@
+meta {
+  name: Создание клиента
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{url}}/api/public/user
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Identifier: {{identifier}}
+  Application-key: {{token}}
+}
+
+body:multipart-form {
+  u_name: я тестовый клиент
+  u_phone1: 79992423344
+  op_id: 1
+  client_type: 0
+  u_stopproducts_groups[]: 2
+  u_stopproducts[]: 31
+  u_stopdishes_groups[]: 1
+  u_stopdishes[]: 1321
+  v_birthday: 01.01.2024
+  u_sex_id: 1
+  u_email: email@provider.zone
+  source_id: 1
+  status: 1
+}
+
+settings {
+  encodeUrl: true
+}
+
+example {
+  name: Создание клиента
+  
+  request: {
+    url: {{url}}/api/public/user
+    method: POST
+    mode: multipartForm
+    headers: {
+      Identifier: {{identifier}}
+      Application-key: {{token}}
+    }
+  
+    body:multipart-form: {
+      u_name: я тестовый клиент
+      u_phone1: 79992223344
+      op_id: 1
+      client_type: 0
+      u_stopproducts[]: 31
+      u_stopdishes[]: 1321
+      v_birthday: 01.01.2024
+      u_sex_id: 1
+      u_email: email@provider.zone
+    }
+  }
+  
+  response: {
+    headers: {
+      Server: nginx
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Vary: Accept-Encoding
+      X-Powered-By: PHP/8.1.30
+      Cache-Control: no-cache, private
+      Date: Wed, 05 Feb 2025 15:03:49 GMT
+      Access-Control-Allow-Origin: *
+      Content-Encoding: gzip
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+            {
+                "id": 1569,
+                "name": "я тестовый клиент",
+                "email": "email@provider.zone",
+                "u_sex_id": "1",
+                "v_birthday": "01.01.2024",
+                "phone": "+7 999 222-33-44",
+                "contacts": null,
+                "adr": "",
+                "adrs": [],
+                "stopProducts": [
+                    {
+                        "id": 31,
+                        "title": "Авокадо",
+                        "price": 800,
+                        "type": "product",
+                        "deleted": 0
+                    }
+                ],
+                "stopDishes": [
+                    {
+                        "id": 1321,
+                        "title": "Овсяная каша с бананом",
+                        "price": 0,
+                        "net_price": 15.0543,
+                        "weight": 205,
+                        "d_image_link_full": null,
+                        "cooking_title": "Разогреть в микроволновой печи.",
+                        "d_kal": 152,
+                        "d_belki": 5.37,
+                        "d_jiry": 5.85,
+                        "d_uglevody": 19.51,
+                        "d_description": "Молоко, овсяные хлопья, сахарозаменитель,\r\nбанан, мята",
+                        "translations": []
+                    }
+                ],
+                "bonus_from_payment": 0,
+                "maximum_bonus_payment": 0,
+                "is_discount_regular": true,
+                "comment_manager": null,
+                "comment_description": null,
+                "comment_delivery": null,
+                "comment_user": null,
+                "discount": 0,
+                "bonus_balance": 0,
+                "op_id": "1"
+            }
+        ]
+      '''
+    }
+  }
+}

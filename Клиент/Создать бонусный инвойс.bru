@@ -1,0 +1,26 @@
+meta {
+  name: Создать бонусный инвойс
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{url}}/api/public/user/26/payment
+  body: formUrlEncoded
+  auth: inherit
+}
+
+headers {
+  Identifier: {{identifier}}
+  Application-key: {{token}}
+}
+
+body:form-urlencoded {
+  sum: 200
+  operation: DEB_BONUS
+  description: 
+}
+
+settings {
+  encodeUrl: true
+}

@@ -1,0 +1,126 @@
+meta {
+  name: Геокодирование адреса
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{url}}/api/public/address/search?address=гоголя 4
+  body: none
+  auth: inherit
+}
+
+params:query {
+  address: гоголя 4
+}
+
+headers {
+  Identifier: {{identifier}}
+  Application-key: {{token}}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Геокодирование адреса в координаты
+}
+
+example {
+  name: Геокодирование адреса
+  
+  request: {
+    url: {{url}}/api/public/address/search?address=гоголя 4
+    method: GET
+    mode: none
+    params:query: {
+      address: гоголя 4
+    }
+  
+    headers: {
+      Identifier: {{identifier}}
+      Application-key: {{token}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Server: nginx
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Vary: Accept-Encoding
+      Cache-Control: no-cache, private
+      Date: Fri, 06 Oct 2023 12:53:09 GMT
+      Access-Control-Allow-Origin: *
+      X-Frame-Options: SAMEORIGIN
+      X-XSS-Protection: 1; mode=block
+      X-Content-Type-Options: nosniff
+      Content-Encoding: gzip
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+            {
+                "address": "Брест, Беларусь улица Гоголя, 4",
+                "lat": "52.089067",
+                "lng": "23.674722"
+            },
+            {
+                "address": "Бишкек, Кыргызстан улица Гоголя, 4",
+                "lat": "42.864889",
+                "lng": "74.620688"
+            },
+            {
+                "address": "Новосибирск, Россия улица Гоголя, 4",
+                "lat": "55.041555",
+                "lng": "82.91451"
+            },
+            {
+                "address": "Белград, Сербия улица Николая Гоголя, 4",
+                "lat": "44.781649",
+                "lng": "20.415796"
+            },
+            {
+                "address": "Иркутск, Россия улица Гоголя, 4",
+                "lat": "52.285952",
+                "lng": "104.249731"
+            },
+            {
+                "address": "Уфа, Республика Башкортостан, Россия улица Гоголя, 4",
+                "lat": "54.717116",
+                "lng": "55.933844"
+            },
+            {
+                "address": "Караганда, Казахстан улица Гоголя, 4",
+                "lat": "49.823001",
+                "lng": "73.094936"
+            },
+            {
+                "address": "Усть-Каменогорск, Восточно-Казахстанская область, Казахстан улица Гоголя, 4",
+                "lat": "49.979384",
+                "lng": "82.598698"
+            },
+            {
+                "address": "Вологда, Россия улица Гоголя, 4",
+                "lat": "59.229797",
+                "lng": "39.879809"
+            },
+            {
+                "address": "Симферополь, Республика Крым, Россия улица Гоголя, 4",
+                "lat": "44.94767",
+                "lng": "34.097254"
+            }
+        ]
+      '''
+    }
+  }
+}

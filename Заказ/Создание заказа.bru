@@ -1,0 +1,275 @@
+meta {
+  name: Создание заказа
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{url}}/api/public/user/{user_id}/order
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Identifier: {{identifier}}
+  Application-key: {{token}}
+}
+
+body:multipart-form {
+  discount: 0
+  is_discount_regular: 1
+  discountsum: 0
+  promocode: promocode
+  os_id: 1
+  payMethod: 1
+  delivery_comment: Код от домофона: 1234
+  orders[0][address]: 16
+  orders[0][proj]: 1
+  orders[0][diet]: 10001
+  orders[0][tariff]: 10001
+  orders[0][deliveryType]: 1
+  orders[0][deliveryTime]: 1
+  orders[0][schedule]: 10
+  orders[0][activeDates]: '''
+    [
+            {
+                "deliveryDate": "2023-09-02",
+                "cookingDate": "2023-09-02",
+                "eatDates": [
+                    "2023-09-02"
+                ]
+            },
+            {
+                "deliveryDate": "2023-09-03",
+                "cookingDate": "2023-09-03",
+                "eatDates": [
+                    "2023-09-03"
+                ]
+            },
+            {
+                "deliveryDate": "2023-09-04",
+                "cookingDate": "2023-09-04",
+                "eatDates": [
+                    "2023-09-04"
+                ]
+            }
+        ]
+  '''
+  orders[0][picked]: 1
+  user[phone]: 79001231233
+  user[email]: email@provider.zone
+  user[comment_manager]: Текст комментария
+  user[maximum_bonus_payment]: 0
+  user[bonus_from_payment]: 0
+  user[contacts][0][name]: Домашний телефон
+  user[contacts][0][phone]: +7 999 123 12 43
+  menu_comment: Текст комментария
+  synchronize_client_comments: 1
+  notify[order]: 1
+  notify[create_order]: 1
+  notify[end_order]: 1
+  notify[feeding_end]: 1
+  createDate: 2024-01-01
+  stop_products[]: 123
+  stop_products_groups[]: 1
+  stop_dishes[]: 123
+  stop_dishes_groups[]: 1
+  synchronize_client_excludes: 1
+  menu_rations_multiplier: 1
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  {id} - Id клиента которому создается заказ
+}
+
+example {
+  name: Создание заказа
+  
+  request: {
+    url: {{url}}/api/public/user/{user_id}/order
+    method: POST
+    mode: multipartForm
+    headers: {
+      Identifier: {{identifier}}
+      Application-key: {{token}}
+    }
+  
+    body:multipart-form: {
+      discount: 0
+      is_discount_regular: 1
+      discountsum: 0
+      ~promocode: promocode
+      os_id: 1
+      payMethod: 1
+      delivery_comment: Код от домофона: 1234
+      orders[0][address]: 16
+      orders[0][proj]: 1
+      orders[0][diet]: 10001
+      orders[0][tariff]: 10001
+      orders[0][deliveryType]: 1
+      orders[0][deliveryTime]: 1
+      orders[0][schedule]: 10
+      orders[0][activeDates]: '''
+        [
+                {
+                    "deliveryDate": "2023-09-02",
+                    "cookingDate": "2023-09-02",
+                    "eatDates": [
+                        "2023-09-02"
+                    ]
+                },
+                {
+                    "deliveryDate": "2023-09-03",
+                    "cookingDate": "2023-09-03",
+                    "eatDates": [
+                        "2023-09-03"
+                    ]
+                },
+                {
+                    "deliveryDate": "2023-09-04",
+                    "cookingDate": "2023-09-04",
+                    "eatDates": [
+                        "2023-09-04"
+                    ]
+                }
+            ]
+      '''
+      orders[0][picked]: 1
+      user[phone]: 79001231233
+      user[email]: email@provider.zone
+      user[comment_manager]: Текст комментария
+      user[maximum_bonus_payment]: 0
+      user[bonus_from_payment]: 0
+      user[contacts][0][name]: Домашний телефон
+      user[contacts][0][phone]: +7 999 123 12 43
+      menu_comment: Текст комментария
+      synchronize_client_comments: 1
+      notify[order]: 1
+      notify[create_order]: 1
+      notify[end_order]: 1
+      notify[feeding_end]: 1
+      createDate: 2024-01-01
+      stop_products[]: 123
+      stop_products_groups[]: 1
+      stop_dishes[]: 123
+      stop_dishes_groups[]: 1
+      synchronize_client_excludes: 1
+    }
+  }
+  
+  response: {
+    headers: {
+      Server: nginx
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      X-Powered-By: PHP/8.1.31
+      Cache-Control: no-cache, private
+      Date: Mon, 02 Jun 2025 09:00:24 GMT
+      Access-Control-Allow-Origin: *
+      Set-Cookie: laravel_session=eyJpdiI6IjlVejlJYVpMc3VDOS9tdVE4ZTZhUXc9PSIsInZhbHVlIjoiajBEZW9HdExvSUNXY0Jody9MaWRQWXJmQjFreC96SFd6VllTd1lBSXl5NlpUTkw5ZW5hQyt4SmgwTUVYSXF4Q2t4Qm8xMDNuNTkvUXBicFZMV3UyTnMzZTVoOXlwNTljNG05UGR3eUIxK1p1amNyeUFnSjdjbmJQZWx3QUpjbEYiLCJtYWMiOiIwZTAyNTI5NGVmNTA2ZTUyMGY5ZmM5YWI3OTgyNWViMmRlNGU2NmMxNGQ0NDg3MTc2M2YwNWI1YWM1ZTJkODZhIiwidGFnIjoiIn0%3D; expires=Tue, 03 Jun 2025 09:00:24 GMT; Max-Age=86400; path=/; httponly; samesite=lax
+    }
+  
+    status: {
+      code: Created
+      text: 201
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "data": {
+                "o_id": 6,
+                "do_id": 1,
+                "u_id": 40,
+                "op_id": "1",
+                "dd_id": 10001,
+                "dk_id": "10001",
+                "ds_id": "1",
+                "ua_id": 16,
+                "os_id": "1",
+                "o_price": 0,
+                "o_discount": "0",
+                "is_discount_regular": "1",
+                "o_phone": "+7 900 123-12-33",
+                "o_phone2": "",
+                "o_phone3": "",
+                "contacts": [
+                    {
+                        "name": "Домашний телефон",
+                        "phone": "+7 999 123 12 43"
+                    }
+                ],
+                "o_email": "email@provider.zone",
+                "o_adr": null,
+                "o_date_first": "2023-09-02",
+                "o_date_last": "2023-09-04",
+                "o_odays_count": 3,
+                "o_odays_dates": "2023-09-02,2023-09-03,2023-09-04",
+                "o_odays_fulldates": [
+                    {
+                        "diet": 10001,
+                        "date": "2023-09-02"
+                    },
+                    {
+                        "diet": 10001,
+                        "date": "2023-09-03"
+                    },
+                    {
+                        "diet": 10001,
+                        "date": "2023-09-04"
+                    }
+                ],
+                "o_delivery_time": "1",
+                "o_delivery_schedule": "10",
+                "o_comment": "Код от домофона: 1234",
+                "o_comment_inner": "Текст комментария",
+                "o_count_person": "1",
+                "o_options": null,
+                "o_opt_support": null,
+                "o_opt_trains": null,
+                "o_opt_sms": null,
+                "o_sms_shedules": null,
+                "o_method_pay": "1",
+                "o_promo_code": "",
+                "notification_courier": true,
+                "notification_create_order": true,
+                "notification_expired_order": true,
+                "notification_feeding_end": true,
+                "u_create": -3,
+                "v_create": 1704056400,
+                "v_update": 1748854824,
+                "u_update": -3,
+                "o_sum_correction": null,
+                "o_menu_fontsize": null,
+                "bonus_from_payment": "0",
+                "maximum_bonus_payment": "0",
+                "o_sum_pay": 0,
+                "o_status_pay": 2,
+                "stop_dishes": [
+                    123
+                ],
+                "stop_products": [
+                    123
+                ],
+                "stop_products_groups": [],
+                "stop_dishes_groups": [],
+                "menu_comment": "Текст комментария",
+                "user_data": {
+                    "menu_comment": "Текст комментария",
+                    "stop_dishes": [],
+                    "stop_dishes_groups": [],
+                    "stop_products": [],
+                    "stop_products_groups": []
+                }
+            }
+        }
+      '''
+    }
+  }
+}

@@ -1,0 +1,98 @@
+meta {
+  name: Расчет дат питания, доставки, приготовления по расписанию доставок
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{url}}/api/public/calcorderdays
+  body: multipartForm
+  auth: inherit
+}
+
+headers {
+  Identifier: {{identifier}}
+  Application-key: {{token}}
+}
+
+body:multipart-form {
+  schedule: 10
+  days[]: 2023-10-02
+  days[]: 2023-10-03
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Расчет дат питания, доставки, приготовления по расписанию доставок
+}
+
+example {
+  name: Расчет дат питания, доставки, приготовления по расписанию доставок
+  
+  request: {
+    url: https://crm.private-crm.ru/api/public/calcorderdays
+    method: POST
+    mode: multipartForm
+    headers: {
+      Identifier: {{identifier}}
+      Application-key: {{token}}
+    }
+  
+    body:multipart-form: {
+      schedule: 10
+      days[]: 2023-09-02
+      days[]: 2023-09-03
+    }
+  }
+  
+  response: {
+    headers: {
+      Server: nginx
+      Content-Type: application/json
+      Transfer-Encoding: chunked
+      Connection: keep-alive
+      Vary: Accept-Encoding
+      Cache-Control: no-cache, private
+      Date: Fri, 06 Oct 2023 12:54:10 GMT
+      Access-Control-Allow-Origin: *
+      X-Frame-Options: SAMEORIGIN
+      X-XSS-Protection: 1; mode=block
+      X-Content-Type-Options: nosniff
+      Content-Encoding: gzip
+    }
+  
+    status: {
+      code: OK
+      text: 200
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+            "period": [
+                {
+                    "deliveryDate": "2023-09-02",
+                    "cookingDate": "2023-09-02",
+                    "eatDates": [
+                        "2023-09-02"
+                    ]
+                },
+                {
+                    "deliveryDate": "2023-09-03",
+                    "cookingDate": "2023-09-03",
+                    "eatDates": [
+                        "2023-09-03"
+                    ]
+                }
+            ],
+            "amount_price": 0,
+            "closed-workdays": []
+        }
+      '''
+    }
+  }
+}
